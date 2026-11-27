@@ -43,6 +43,17 @@ title: "Home"
     <p>Jump straight into popular notebooks, statistical analyses, and interactive flowcharts.</p>
   </div>
   <div class="featured-grid">
+    <a class="featured-card" href="{{ '/DS_files/reddit_analysis.html' | relative_url }}">
+      <div class="featured-thumb">
+        <img src="{{ '/assets/images/reddit_analysis/fig3_pain_vs_gain.png' | relative_url }}" alt="Pain vs Gain scatterplot of intra-year ETF drawdowns and full-year returns" loading="lazy">
+      </div>
+      <div class="featured-body">
+        <span class="featured-tag">Quantitative Finance · Python</span>
+        <h3>Intra-Year Drawdowns &amp; Market Fake-Outs</h3>
+        <p>Empirical study across 7 ETFs (1993–2025) reproducing drawdown fake-out rates, Monthly DCA resilience, and multi-year recovery.</p>
+      </div>
+    </a>
+
     <a class="featured-card" href="{{ '/DS_files/autoencoders.html' | relative_url }}">
       <div class="featured-thumb">
         <img src="{{ '/DS_files/autoencoder_figs/GSE100866.png' | relative_url }}" alt="UMAP clustering of CBMC scRNA-seq data" loading="lazy">

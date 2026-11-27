@@ -18,6 +18,9 @@
     - title: "Deep Learning Autoencoders for scRNA-seq"
       url: "/DS_files/autoencoders.html"
       summary: "Unsupervised dimensionality reduction and UMAP clustering of CBMC transcriptomes."
+    - title: "Intra-Year Drawdowns & Market Fake-Outs"
+      url: "/DS_files/reddit_analysis.html"
+      summary: "Empirical ETF analysis of intra-year max drawdowns, fake-out recovery rates, and DCA backtesting."
 
 - title: "NUS-SPS Workshops"
   url: "/sps_workshops/"
