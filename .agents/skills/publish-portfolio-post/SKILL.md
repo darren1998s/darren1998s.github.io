@@ -33,7 +33,8 @@ The Git repo root is `darren1998s.github.io` (contains `_config.yml`, `_data/nav
      ```
    - Setting `collapse_code: true` collapses all fenced code blocks by default behind a **"Show code"** toggle (plus a top **"Show all code"** button) so readers see insights, numbers, and charts first, and can click to inspect the code behind the numbers.
    - For selective collapsing on specific snippets only, wrap a block in `<details><summary>Show calculation</summary>...</details>` instead of `collapse_code: true`.
-   - Use `$$...$$` for LaTeX math and ```` ```mermaid ```` for flowcharts.
+   - Use double dollar signs `$$...$$` for **both** inline and display LaTeX math (Kramdown does not parse single `$...$` math), and ```` ```mermaid ```` for flowcharts.
+   - Avoid em-dashes (`—`) and prose dashes (reserve dashes for numeric ranges like `11% - 12%`), and prefer concise paragraphs over bulleted lists where natural.
 
 3. **Save and link images locally**:
    - Save plots/screenshots under `assets/images/<project_slug>/` (avoid spaces in filenames).

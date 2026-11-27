@@ -10,7 +10,7 @@ collapse_code: true
 
 ## Executive Summary
 
-Broad index funds (`VWRA`, `CSPX`) are built to deliver a reliable, modest retirement—not a 3-year Lamborghini. In your first decade, **your savings rate ("the shovel") dwarfs your annual return**: saving **$500/month at 8% p.a.** beats **$200/month at 20% p.a.** for **13.7 years**, and under 2.5% inflation a nominal **$1,000,000** in Year 32.6 buys only **$447k** in today's purchasing power.
+Broad index funds (`VWRA`, `CSPX`) are built to deliver a reliable, modest retirement rather than a 3-year Lamborghini. In your first decade, **your savings rate ("the shovel") dwarfs your annual return**: saving **$500/month at 8% p.a.** beats **$200/month at 20% p.a.** for **13.7 years**, and under 2.5% inflation a nominal **$1,000,000** in Year 32.6 buys only **$447k** in today's purchasing power.
 
 ![Me yelling into the void that is the internet and this sub](/assets/images/investments_wont_make_you_rich/man_yells_at_cloud.png)
 
@@ -22,8 +22,7 @@ Investing is a **multiplier**, not an income **generator**: 10% on `$1,000` is `
 
 ![The Shovel Reality: Principal Saved vs. Compounded Return](/assets/images/investments_wont_make_you_rich/shovel_vs_return.png)
 
-- **Investor A (`$500/mo @ 8% p.a.`):** After 10 years, holds **`$90,062`** (`66.6%` from principal saved).
-- **Investor B (`$200/mo @ 20% p.a.`):** After 10 years, holds **`$67,824`**—still **`$22,238` behind** despite Warren Buffett-level annual returns, only catching up at **Year 13.7 (`$144,775`)**.
+After 10 years, **Investor A (`$500/mo @ 8% p.a.`)** holds **`$90,062`** (`66.6%` from principal saved), whereas **Investor B (`$200/mo @ 20% p.a.`)** holds **`$67,824`**. Even with Warren Buffett-level annual returns, Investor B stays **`$22,238` behind** at Year 10 and only catches up at **Year 13.7 (`$144,775`)**.
 
 ```python
 import numpy as np
@@ -59,7 +58,6 @@ $$T(C, R) = \frac{1}{12} \cdot \frac{\ln\!\left(\dfrac{F + C/r_m}{P_0 + C/r_m}\r
 | **$1,000/mo** | **25.3 yrs** | $313,070 | **$535,994** | 30.9 yrs |
 | **$3,000/mo** | **14.6 yrs** | $536,002 | **$697,127** | 16.8 yrs |
 
-- **Why it plateaus:** Going from `$0 → $500/mo` saves **27.2 years**; going from `$3,000 → $5,000/mo` saves only **4.0 years** (14.6 → 10.6 yrs).
-- **The 5.5% curve is inflation-adjusted reality:** `8.0%` nominal minus `2.5%` inflation equals **`5.37%` real**, meaning `$1M` in *today's* dollars at `$500/mo` takes **~41 years**, not 32.6.
+Notice why the curve plateaus: going from `$0 → $500/mo` saves **27.2 years**, whereas jumping from `$3,000 → $5,000/mo` saves only **4.0 years** (14.6 → 10.6 yrs). Meanwhile, `8.0%` nominal minus `2.5%` inflation equals **`5.37%` real**, meaning the `5.5%` curve closely tracks inflation-adjusted reality (`~41 years` at `$500/mo` for `$1M` in today's purchasing power).
 
-*Next: [Part 2 — Chasing 58% Returns & Volatility Drag](/DS_finance/investing_math_part2.html).*
+*Next: [Part 2: Chasing 58% Returns & Volatility Drag](/DS_finance/investing_math_part2.html).*

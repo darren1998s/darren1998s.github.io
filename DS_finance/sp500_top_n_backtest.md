@@ -10,14 +10,13 @@ collapse_code: true
 
 ## Executive Summary
 
-Can a simple point-in-time rule—"every January, buy only the **Top $N$ largest S&P 500 companies** by market cap from the prior year-end"—beat the full S&P 500? Extending the original 1990–2024 backtest to include **Total Return (`^SP500TR`)** and **Singapore dividend withholding tax (WHT)** friction shows that **Top 2 (`12.81%` CAGR, `$678k`)** and **Top 4 (`11.99%` CAGR, `$526k`, Sharpe `0.46`)** beat the benchmark in cumulative return, **but at dramatically higher drawdown risk (`-65.9%` to `-78.9%`) and zero free lunch on risk-adjusted return**.
+Can a simple point-in-time rule ("every January, buy only the **Top $$N$$ largest S&P 500 companies** by market cap from the prior year-end") beat the full S&P 500? Extending the original 1990–2024 backtest to include **Total Return (`^SP500TR`)** and **Singapore dividend withholding tax (WHT)** friction shows that **Top 2 (`12.81%` CAGR, `$678k`)** and **Top 4 (`11.99%` CAGR, `$526k`, Sharpe `0.46`)** beat the benchmark in cumulative return, but at dramatically higher drawdown risk (`-65.9%` to `-78.9%`) and zero free lunch on risk-adjusted return.
 
 ---
 
 ## Methodology (Zero Look-Ahead Bias)
 
-- On the first trading day of each year (1990–2024), liquidate prior holdings and split 100% of capital equally across the **Top $N$** S&P 500 stocks ($N \in \{1, 2, 3, 4\}$) ranked by prior year-end market cap ([finhacker.cz](https://www.finhacker.cz/top-20-sp-500-companies-by-market-cap)).
-- Compare total-return adjusted Yahoo Finance series against both **S&P 500 Total Return (`^SP500TR`)** and **S&P 500 Price Index (`^GSPC`)**.
+On the first trading day of each year from 1990 to 2024, the strategy liquidates prior holdings and splits 100% of capital equally across the **Top $$N$$** S&P 500 stocks ($$N \in \{1, 2, 3, 4\}$$) ranked by prior year-end market cap ([finhacker.cz](https://www.finhacker.cz/top-20-sp-500-companies-by-market-cap)). All total-return adjusted Yahoo Finance series are compared directly against both the **S&P 500 Total Return (`^SP500TR`)** and **S&P 500 Price Index (`^GSPC`)**.
 
 ```python
 import yfinance as yf
@@ -53,10 +52,9 @@ def run_top_n_backtest(adj_prices: pd.DataFrame, rankings_by_year: dict, top_n: 
 | **Annualized Volatility** | ~18.0% | ~18.0% | 27.88% | 24.39% | 22.89% | ~22.0% |
 | **Sharpe Ratio** *(rf = 2%)* | 0.35 | **0.47** | 0.35 | 0.44 | 0.41 | **0.46** |
 | **Max Drawdown** | -56.78% | **-55.3%** | -78.9% | -72.9% | -70.6% | -65.9% |
-| **SG Net Proxy CAGR** *(WHT + Costs)* | — | 10.14% | 10.83% | **12.13%** | 10.63% | 11.35% |
+| **SG Net Proxy CAGR** *(WHT + Costs)* | N/A | 10.14% | 10.83% | **12.13%** | 10.63% | 11.35% |
 
-- **Top 2** posted the highest terminal wealth (**`$678k`**, `12.81%` CAGR) and beat `^SP500TR` in **22 of 35 years (`62.9%`)**.
-- **Top 4** achieved the best risk-adjusted Sharpe (**`0.46`**) among concentrated portfolios—still slightly below the full **S&P 500 Total Return (`0.47`)**.
+**Top 2** posted the highest terminal wealth (**`$678k`**, `12.81%` CAGR) and beat `^SP500TR` in **22 of 35 years (`62.9%`)**. Meanwhile, **Top 4** achieved the best risk-adjusted Sharpe (**`0.46`**) among concentrated portfolios, though it still sits slightly below the full **S&P 500 Total Return (`0.47`)**.
 
 ---
 
@@ -64,11 +62,11 @@ def run_top_n_backtest(adj_prices: pd.DataFrame, rankings_by_year: dict, top_n: 
 
 ![Underwater drawdown comparison across Top 1, Top 2, Top 4 and S&P 500 TR](/assets/images/reddit_analysis/drawdowns_underwater.png)
 
-- **Top 1 was underwater for ~15 years (2000–2015)** after peaking in the Dot-Com bubble (`-78.9%` max drawdown), with zero Sharpe improvement (`0.35`) over holding the price index.
+**Top 1 stayed underwater for ~15 years (2000–2015)** after peaking in the Dot-Com bubble (`-78.9%` max drawdown), delivering zero Sharpe improvement (`0.35`) over holding the price index.
 
 ![Rolling 10-year excess CAGR and Top 2 annual excess returns](/assets/images/reddit_analysis/rolling_10y_and_annual.png)
 
-- Notice the **regime dependence**: 10-year rolling windows ending in **2008–2016 mostly trailed `^SP500TR`**, while almost all outperformance came from the post-2018 mega-cap tech surge (`AAPL`, `MSFT`, `GOOG`, `AMZN`).
+Notice the **regime dependence** as well: 10-year rolling windows ending in **2008–2016 mostly trailed `^SP500TR`**, while almost all outperformance came from the post-2018 mega-cap tech surge (`AAPL`, `MSFT`, `GOOG`, `AMZN`).
 
 ![Price-only vs Total Return and Risk-Return Sharpe frontier](/assets/images/reddit_analysis/price_vs_total_return.png)
 

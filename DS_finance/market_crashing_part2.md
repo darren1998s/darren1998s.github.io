@@ -6,11 +6,11 @@ collapse_code: true
 
 # Market Is Crashing?! What To Do (Part 2): After a -10% Drop & VWRA/VT Check
 
-**Author:** [Darren Teo](https://www.linkedin.com/in/darren-teo-3125871a1/) · **Companion:** [Part 1 — Smooth Trend vs. Volatile Years](/DS_finance/market_crashing_part1.html)
+**Author:** [Darren Teo](https://www.linkedin.com/in/darren-teo-3125871a1/) · **Companion:** [Part 1: Smooth Trend vs. Volatile Years](/DS_finance/market_crashing_part1.html)
 
 ## Executive Summary
 
-Since 1993, `SPY` has crossed **`-10%` below a new all-time high 12 prior times**. In **9 of 12 cases (`75%`)**, the index was higher 12 months later with a **median `+20.4%` rebound**—and a head-to-head check confirms `VWRA.L` and `VT` move in lockstep with `SPY` during pullbacks.
+Since 1993, `SPY` has crossed **`-10%` below a new all-time high 12 prior times**. In **9 of 12 cases (`75%`)**, the index was higher 12 months later with a **median `+20.4%` rebound**, and a head-to-head check confirms `VWRA.L` and `VT` move in lockstep with `SPY` during pullbacks.
 
 ---
 
@@ -26,10 +26,9 @@ Since 1993, `SPY` has crossed **`-10%` below a new all-time high 12 prior times*
 | **2015 / 2018 (×2) / 2020** | -10.1% to -12.1% | +7.0% to +30.2% | -0.1% to +20.0% | +34.5% to +51.9% | +39.7% to +90.5% |
 | **2022-02-22** *(Rate Hikes)* | -10.1% | -5.2% | **+1.0%** | +21.5% | +42.3% |
 | **2025-03-13** | -10.0% | +22.8% | +6.9% | *TBD* | *TBD* |
-| **Summary (All 12 Episodes)** | — | **9/12 pos (Med +20.4%)** | **9/12 pos (Med +5.8%)** | **8/11 pos (Med +35.1%)** | **8/11 pos (Med +42.3%)** |
+| **Summary (All 12 Episodes)** | N/A | **9/12 pos (Med +20.4%)** | **9/12 pos (Med +5.8%)** | **8/11 pos (Med +35.1%)** | **8/11 pos (Med +42.3%)** |
 
-- **DCA cushions choppy bears:** Continuing monthly buys after the Feb 2022 `-10%` crossing flipped a `-5.2%` 1-year hold into **`+1.0%`**, compounding to `+42.3%` by Year 3.
-- **No 1-year guarantee (2000 & 2008):** Near-term cash (house, tuition, emergencies) never belongs in stocks.
+Continuing monthly DCA cushions choppy bear markets: after the Feb 2022 `-10%` crossing, regular buys flipped a `-5.2%` 1-year hold into **`+1.0%`**, compounding to `+42.3%` by Year 3. Still, there is no 12-month guarantee (as 2000 and 2008 showed), which is why near-term cash for housing, tuition, or emergencies never belongs in stocks.
 
 ```python
 ath = spy.cummax()
@@ -51,6 +50,4 @@ for dt, val in dd_ath.items():
 
 ![2026 Reality Check: VWRA, VT and SPY Move Together](/assets/images/market_crash_survival/fig5_vwra_vt_reality_check.png)
 
-- **2026 H1 Shock (Strait of Hormuz):** `SPY` `-8.88%`, `VT` `-9.67%`, `VWRA.L` `-8.78%`.
-- **2026 Autumn Pullback (Oct–Nov 2026):** `SPY` `-11.46%`, `VT` `-11.94%`, `VWRA.L` `-10.54%` (adjusted).
-- **2020–2025:** `VWRA.L` and `VT` experienced a `-10%+` intra-year dip in **4 out of 6 years** (`SPY`: `3/6`), proving routine 10% corrections are universal across global equities.
+In both 2026 pullbacks, global funds moved almost identically to the US index: during the H1 Strait of Hormuz shock, `SPY` fell `-8.88%`, `VT` `-9.67%`, and `VWRA.L` `-8.78%`; during the Oct–Nov 2026 pullback, `SPY` fell `-11.46%`, `VT` `-11.94%`, and `VWRA.L` `-10.54%` (adjusted). Across 2020–2025, `VWRA.L` and `VT` actually experienced a `-10%+` intra-year dip in **4 out of 6 years** (`SPY`: `3/6`), proving routine 10% corrections are universal across global equities.

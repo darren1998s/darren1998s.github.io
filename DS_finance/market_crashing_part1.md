@@ -10,11 +10,11 @@ collapse_code: true
 
 ## Executive Summary
 
-When `VWRA` slid `~11%` in Oct–Nov 2026, newer investors wondered why their `"8%–10% a year"` index fund felt broken. Across **34 years of `SPY` total-return data (1993–2026, $N=394$ rolling 1Y windows)**, **only `10.2%` of 1-year periods actually land inside `7%–11%`**, and **88.0% of winning 1-year periods** dipped negative relative to Day 1 along the way.
+When `VWRA` slid `~11%` in Oct–Nov 2026, newer investors wondered why their `"8%–10% a year"` index fund felt broken. Across **34 years of `SPY` total-return data (1993–2026, $$N=394$$ rolling 1Y windows)**, **only `10.2%` of 1-year periods actually land inside `7%–11%`**, and **88.0% of winning 1-year periods** dipped negative relative to Day 1 along the way.
 
 ![Satirical Warren Buffett panic-sell meme](/assets/images/market_crash_survival/meme_buffett_panic.png)
 
-> **TL;DR:** Investing in equities is like playing with a yoyo while walking up a hill—earning 8%–10% p.a. over decades means sitting through routine 10% dips and occasional 20%+ bear markets.
+> **TL;DR:** Investing in equities is like playing with a yoyo while walking up a hill. Earning 8%–10% p.a. over decades means sitting through routine 10% dips and occasional 20%+ bear markets.
 
 ![Stock market investing is like playing with a yoyo while walking up a hill](/assets/images/market_crash_survival/meme_yoyo_hill.png)
 
@@ -24,8 +24,7 @@ When `VWRA` slid `~11%` in Oct–Nov 2026, newer investors wondered why their `"
 
 ![The Wild Short-Term Ride vs. The Steady Long-Term Trend (SPY, 1993-2026)](/assets/images/market_crash_survival/fig1_trend_vs_volatility.png)
 
-- `$10,000` in `SPY` (Jan 1993 – Nov 2026) grew to **`$286,781` (`10.44%` CAGR)** despite Dot-Com (`-45%`), GFC (`-55%`), COVID (`-34%`), and 2022 (`-24%`).
-- Single-year rolling returns swing from **`-43.4%` to `+56.2%`**, whereas 10–20 year rolling medians settle cleanly around **`~8.8%` p.a.**
+`$10,000` invested in `SPY` (Jan 1993–Nov 2026) grew to **`$286,781` (`10.44%` CAGR)** despite the Dot-Com bust (`-45%`), GFC (`-55%`), COVID (`-34%`), and 2022 rate hikes (`-24%`). Over single years, rolling returns swing violently from **`-43.4%` to `+56.2%`**, whereas 10–20 year rolling medians settle cleanly around **`~8.8%` p.a.**
 
 ```python
 import yfinance as yf
@@ -47,7 +46,7 @@ for h in [1, 3, 5, 10, 15, 20]:
 
 ![1-Year Rolling Return Distribution and the Volatility Funnel](/assets/images/market_crash_survival/fig2_return_distribution_funnel.png)
 
-| Holding Horizon | Windows ($n$) | Positive (%) | Inside 7%–11% Band | Median CAGR | Worst Period | Best Period |
+| Holding Horizon | Windows ($$n$$) | Positive (%) | Inside 7%–11% Band | Median CAGR | Worst Period | Best Period |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1 Year** | 394 | 82.2% | **10.2%** | +14.38% | -43.42% | +56.23% |
 | **5 Years** | 346 | 85.8% | 13.0% | +11.47% | -6.67% | +28.45% |
@@ -61,7 +60,6 @@ for h in [1, 3, 5, 10, 15, 20]:
 
 ![Even Winning Years Hurt: Calendar Returns and Rolling 1Y Intra-Period Pain](/assets/images/market_crash_survival/fig3_intrayear_pain.png)
 
-- Across **1994–2025** (`32` calendar years), **16/32 (`50%`)** dropped `-10%+` mid-year—and **10 of those 16** still ended the year green.
-- Across all **324 winning rolling 1-year windows**, **88.0%** went negative relative to Day 1 along the way, and **44.1%** suffered a `≥10%` drawdown before finishing positive.
+Across **1994–2025** (`32` calendar years), **16 of 32 years (`50%`)** dropped `-10%+` mid-year, and **10 of those 16** still ended the year green. Looking across all **324 winning rolling 1-year windows**, **88.0%** went negative relative to Day 1 along the way, and **44.1%** suffered a `≥10%` drawdown before finishing positive.
 
-*Next: [Part 2 — What Happens After a -10% Drop & VWRA/VT Check](/DS_finance/market_crashing_part2.html).*
+*Next: [Part 2: What Happens After a -10% Drop & VWRA/VT Check](/DS_finance/market_crashing_part2.html).*

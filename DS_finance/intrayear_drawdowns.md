@@ -10,19 +10,19 @@ collapse_code: true
 
 ## Executive Summary
 
-Analyzing **174 calendar ticker-years (1993–2025)** across seven broad ETFs (`SPY`, `QQQ`, `IWM`, `EFA`, `EEM`, `GLD`, `VT`) shows that **over half of all years suffer a `-10%` or deeper intra-year drop**—yet **85 of 130 (`65.4%`) `-10%+` drawdown years still finish positive by December 31**.
+Analyzing **174 calendar ticker-years (1993–2025)** across seven broad ETFs (`SPY`, `QQQ`, `IWM`, `EFA`, `EEM`, `GLD`, `VT`) shows that **over half of all years suffer a `-10%` or deeper intra-year drop**, yet **85 of 130 (`65.4%`) `-10%+` drawdown years still finish positive by December 31**.
 
 ---
 
 ## 1. Defining Intra-Year Max Drawdown (`SPY` 1993 Anatomy)
 
-Max drawdown is the largest **peak-to-trough percentage drop** within a year—not simply the lowest absolute price. In 1993, `SPY` hit its lowest price on Feb 18 (`$23.76`, `-3.54%` dip), but its steepest pain point was Mar 8 → Apr 26 (`$25.05` → `$23.87`, **`-4.67%`**).
+Max drawdown is the largest **peak-to-trough percentage drop** within a year rather than simply the lowest absolute price. In 1993, `SPY` hit its lowest price on Feb 18 (`$23.76`, `-3.54%` dip), but its steepest pain point was Mar 8 → Apr 26 (`$25.05` → `$23.87`, **`-4.67%`**).
 
 ![Anatomy of intra-year max drawdown in SPY 1993](/assets/images/reddit_analysis/fig1_spy_1993_anatomy.png)
 
 ![Distribution of intra-year max drawdowns across SPY, QQQ, IWM, EFA, EEM, GLD, VT](/assets/images/reddit_analysis/fig2_drawdown_distributions.png)
 
-| ETF | Years ($n$) | Median Max Drawdown | Worst Year |
+| ETF | Years ($$n$$) | Median Max Drawdown | Worst Year |
 | :--- | :---: | :---: | :---: |
 | **`SPY`** *(US Large Cap)* | 33 | **-10.0%** | 2008 (-47%) |
 | **`QQQ`** *(Nasdaq-100)* | 27 | **-13.9%** | 2001 (-58%) |
@@ -59,9 +59,9 @@ df = pd.DataFrame(rows)
 
 | Intra-Year Drawdown Threshold | Total "Scary" Years | Finished Year Positive | "Fake Out" Rate |
 | :--- | :---: | :---: | :---: |
-| **$\le -10\%$** | 130 | 85 | **65.4%** |
-| **$\le -15\%$** | 83 | 43 | **51.8%** |
-| **$\le -20\%$** | 51 | 21 | **41.2%** |
+| **$$\le -10\%$$** | 130 | 85 | **65.4%** |
+| **$$\le -15\%$$** | 83 | 43 | **51.8%** |
+| **$$\le -20\%$$** | 51 | 21 | **41.2%** |
 
 Nearly **2 out of 3 times** an asset drops `-10%+` during the year, selling locks in losses before a green year-end finish.
 
@@ -73,8 +73,7 @@ Nearly **2 out of 3 times** an asset drops `-10%+` during the year, selling lock
 
 ![Win rate and cumulative return distribution from pre-drawdown peak over 1 to 5 years](/assets/images/reddit_analysis/fig5_multiyear_recovery.png)
 
-- **Bad single-year timing hurts, DCA rescues it:** Buying exclusively at the pre-drawdown peak during `≤ -10%` years (`n=130`) wins only **47.7%** by Dec 31 (median **`-1.5%`**), whereas **12-month DCA** restores a **65.4%** win rate (median **`+5.6%`**).
-- **Time heals worst-case peak entries:** Holding forward from that exact pre-drawdown peak shifts win rates from **47.7% (Dec 31)** $\rightarrow$ **52.3% (+1Y)** $\rightarrow$ **60.2% (+2Y)** $\rightarrow$ **73.3% (+3Y)** $\rightarrow$ **76.6% (+5Y, median `+30.5%`)**.
+Buying exclusively at the pre-drawdown peak during `≤ -10%` years (`n=130`) wins only **47.7%** by Dec 31 (median **`-1.5%`**), whereas **12-month DCA** restores a **65.4%** win rate (median **`+5.6%`**). Even from that exact worst-case peak entry, simply holding forward shifts win rates from **47.7% (Dec 31)** → **52.3% (+1Y)** → **60.2% (+2Y)** → **73.3% (+3Y)** → **76.6% (+5Y, median `+30.5%`)**.
 
 ```python
 for thresh in [-0.10, -0.15, -0.20]:
