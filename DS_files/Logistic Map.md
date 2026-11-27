@@ -1,6 +1,7 @@
 ---
 title: "Logistic Map & Population Dynamics"
 sort: 1
+collapse_code: true
 ---
 
 # Modelling Population Dynamics of Organisms and negative density dependence

@@ -51,23 +51,101 @@
       }
     });
 
-    // 5. Copy buttons on code blocks
+    // 5. Copy buttons & collapsible code toggles
+    var defaultCollapsed = docContent.getAttribute('data-collapse-code') === 'true';
+    var codeWraps = [];
+    var allCodeBtn = document.getElementById('toggle-all-code');
+    var allCodeLabel = document.getElementById('toggle-all-code-label');
+
     docContent.querySelectorAll('pre').forEach(function (pre) {
       if (pre.querySelector('code.language-mermaid')) return;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'code-copy-btn';
-      btn.textContent = 'Copy';
-      btn.addEventListener('click', function () {
-        var code = pre.querySelector('code');
-        var text = code ? code.innerText : pre.innerText;
+
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : pre.innerText;
+      var lineCount = text.replace(/\n$/, '').split('\n').length;
+
+      // Copy button
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'code-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.addEventListener('click', function () {
         navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = 'Copied!';
-          setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
         });
       });
-      pre.appendChild(btn);
+      pre.appendChild(copyBtn);
+
+      // Skip wrapping if author already manually placed it inside <details>
+      if (pre.closest('details')) return;
+
+      var blockTarget = pre.closest('.highlighter-rouge') || pre;
+      var langMatch = (blockTarget.className + ' ' + (code ? code.className : '')).match(/language-([a-z0-9_+-]+)/i);
+      var lang = langMatch ? langMatch[1] : 'code';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'code-toggle-wrap' + (defaultCollapsed ? ' is-collapsed' : '');
+
+      var bar = document.createElement('div');
+      bar.className = 'code-toggle-bar';
+
+      var meta = document.createElement('span');
+      meta.className = 'code-toggle-meta';
+      var pill = document.createElement('span');
+      pill.className = 'code-lang-pill';
+      pill.textContent = lang;
+      var linesSpan = document.createElement('span');
+      linesSpan.textContent = lineCount + (lineCount === 1 ? ' line' : ' lines');
+      meta.appendChild(pill);
+      meta.appendChild(linesSpan);
+
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'code-toggle-btn';
+      toggleBtn.setAttribute('aria-expanded', String(!defaultCollapsed));
+      toggleBtn.textContent = defaultCollapsed ? 'Show code' : 'Hide code';
+
+      toggleBtn.addEventListener('click', function () {
+        var collapsed = wrap.classList.toggle('is-collapsed');
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        toggleBtn.textContent = collapsed ? 'Show code' : 'Hide code';
+        syncAllToggleLabel();
+      });
+
+      bar.appendChild(meta);
+      bar.appendChild(toggleBtn);
+
+      var body = document.createElement('div');
+      body.className = 'code-toggle-body';
+
+      blockTarget.parentNode.insertBefore(wrap, blockTarget);
+      wrap.appendChild(bar);
+      wrap.appendChild(body);
+      body.appendChild(blockTarget);
+
+      codeWraps.push({ wrap: wrap, btn: toggleBtn });
     });
+
+    function syncAllToggleLabel() {
+      if (!allCodeBtn || !allCodeLabel || codeWraps.length === 0) return;
+      var anyCollapsed = codeWraps.some(function (c) { return c.wrap.classList.contains('is-collapsed'); });
+      allCodeLabel.textContent = anyCollapsed ? 'Show all code' : 'Hide all code';
+    }
+
+    if (allCodeBtn && codeWraps.length > 0) {
+      allCodeBtn.hidden = false;
+      syncAllToggleLabel();
+      allCodeBtn.addEventListener('click', function () {
+        var shouldExpand = codeWraps.some(function (c) { return c.wrap.classList.contains('is-collapsed'); });
+        codeWraps.forEach(function (c) {
+          c.wrap.classList.toggle('is-collapsed', !shouldExpand);
+          c.btn.setAttribute('aria-expanded', String(shouldExpand));
+          c.btn.textContent = shouldExpand ? 'Hide code' : 'Show code';
+        });
+        syncAllToggleLabel();
+      });
+    }
 
     // 6. Auto-generate Right Rail TOC
     var tocList = document.getElementById('toc-list');

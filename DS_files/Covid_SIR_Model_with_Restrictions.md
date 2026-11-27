@@ -1,6 +1,7 @@
 ---
 title: "COVID-19 SIR Model with Mask Wearing"
 sort: 2
+collapse_code: true
 ---
 # SIR (Susceptible, Infected, Recovered) Model with mask wearing)
 

@@ -1,6 +1,7 @@
 ---
 title: "Honey Bee Colony Population Dynamics"
 sort: 3
+collapse_code: true
 ---
 
 # Quantitative Model of Honey Bee Colony Population Dynamics

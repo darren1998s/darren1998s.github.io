@@ -6,36 +6,46 @@ layout: default
   {% include sidebar.html %}
 
   <main class="docs-main">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ '/' | relative_url }}">Home</a>
-      {% for section in site.data.navigation %}
-        {% if page.url contains section.url %}
-          <span class="crumb-sep">/</span>
-          {% if page.url == section.url %}
-            <span class="crumb-current">{{ section.title }}</span>
-          {% else %}
-            <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
-            {% for item in section.items %}
-              {% if item.subitems and page.url contains item.url %}
-                <span class="crumb-sep">/</span>
-                {% if page.url == item.url %}
-                  <span class="crumb-current">{{ item.title }}</span>
-                {% else %}
-                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    <div class="doc-topbar">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        {% for section in site.data.navigation %}
+          {% if page.url contains section.url %}
+            <span class="crumb-sep">/</span>
+            {% if page.url == section.url %}
+              <span class="crumb-current">{{ section.title }}</span>
+            {% else %}
+              <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+              {% for item in section.items %}
+                {% if item.subitems and page.url contains item.url %}
                   <span class="crumb-sep">/</span>
-                  <span class="crumb-current">{{ page.title }}</span>
+                  {% if page.url == item.url %}
+                    <span class="crumb-current">{{ item.title }}</span>
+                  {% else %}
+                    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                    <span class="crumb-sep">/</span>
+                    <span class="crumb-current">{{ page.title }}</span>
+                  {% endif %}
+                {% elsif page.url == item.url %}
+                  <span class="crumb-sep">/</span>
+                  <span class="crumb-current">{{ page.title | default: item.title }}</span>
                 {% endif %}
-              {% elsif page.url == item.url %}
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">{{ page.title | default: item.title }}</span>
-              {% endif %}
-            {% endfor %}
+              {% endfor %}
+            {% endif %}
           {% endif %}
-        {% endif %}
-      {% endfor %}
-    </nav>
+        {% endfor %}
+      </nav>
 
-    <article class="markdown-body" id="doc-content">
+      <button class="code-all-toggle" id="toggle-all-code" type="button" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span id="toggle-all-code-label">Show all code</span>
+      </button>
+    </div>
+
+    <article class="markdown-body" id="doc-content" data-collapse-code="{{ page.collapse_code | default: false }}">
       {{ content }}
     </article>
 
