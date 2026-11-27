@@ -17,8 +17,10 @@ The Git repo root is `darren1998s.github.io` (contains `_config.yml`, `_data/nav
 ## Steps
 
 1. **Choose or create the target section**:
-   - Place Data Science / personal portfolio analyses in `DS_files/<slug>.md` (use underscores or hyphens without spaces for clean URLs, e.g. `DS_files/reddit_analysis.md`).
-   - If creating a brand-new section folder (e.g. `portfolio_projects/`), add a `README.md` with YAML frontmatter (`title`, `sort`) and `{% include list.liquid all=true %}`.
+   - Place **finance / market analysis** posts in `DS_finance/<slug>.md` (so they appear under the **Data Science · Finance** section).
+   - Place **scientific / bio / general data science** posts in `DS_files/<slug>.md`.
+   - Use underscores or hyphens without spaces for clean URLs (e.g. `DS_finance/my_analysis.md`) and **never reuse an existing filename** like `reddit_analysis.md`.
+   - Keep each page **short and focused (~2–3 min read, 1–3 charts)**: if an analysis has multiple major modules, split it into Part 1 / Part 2.
 
 2. **Prepare the Markdown & Frontmatter**:
    - Add YAML frontmatter at the top of the file:

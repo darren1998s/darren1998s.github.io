@@ -13,9 +13,9 @@ layout: default
           {% if page.url contains section.url %}
             <span class="crumb-sep">/</span>
             {% if page.url == section.url %}
-              <span class="crumb-current">{{ section.title }}</span>
+              <span class="crumb-current">{{ section.title }}{% if section.tag %} · {{ section.tag }}{% endif %}</span>
             {% else %}
-              <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+              <a href="{{ section.url | relative_url }}">{{ section.title }}{% if section.tag %} · {{ section.tag }}{% endif %}</a>
               {% for item in section.items %}
                 {% if item.subitems and page.url contains item.url %}
                   <span class="crumb-sep">/</span>

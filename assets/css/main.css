@@ -144,6 +144,9 @@ a:hover { color: var(--accent-hover); }
 }
 
 .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -161,6 +164,26 @@ a:hover { color: var(--accent-hover); }
   color: var(--accent);
   background: var(--accent-soft);
   font-weight: 600;
+}
+
+.nav-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+
+[data-theme="dark"] .nav-tag {
+  background: rgba(45, 212, 191, 0.18);
+  color: #2dd4bf;
+}
+
+.nav-pill.is-finance-pill {
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .header-actions {
@@ -356,6 +379,21 @@ html:not([data-theme="dark"]) .icon-sun { display: none; }
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
   color: var(--text);
+}
+
+.collection-card.is-highlight {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.06), transparent 55%), var(--surface);
+}
+
+.badge.is-finance {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+
+[data-theme="dark"] .badge.is-finance {
+  background: rgba(45, 212, 191, 0.18);
+  color: #2dd4bf;
 }
 
 .collection-top {

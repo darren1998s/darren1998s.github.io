@@ -6,8 +6,8 @@
         {% assign section_open = true %}
       {% endif %}
       <div class="nav-group {% if section_open %}is-open{% endif %}">
-        <a class="nav-group-title {% if page.url == section.url %}is-current{% endif %}" href="{{ section.url | relative_url }}">
-          <span>{{ section.title }}</span>
+        <a class="nav-group-title {% if page.url == section.url %}is-current{% endif %} {% if section.highlight %}is-finance-group{% endif %}" href="{{ section.url | relative_url }}">
+          <span>{{ section.title }}</span>{% if section.tag %}<span class="nav-tag">{{ section.tag }}</span>{% endif %}
         </a>
         <ul class="nav-list">
           {% for item in section.items %}
