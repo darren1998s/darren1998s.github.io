@@ -1,4 +1,5 @@
 ---
+title: "NUS-SPS Data Visualisation Workshops"
 sort: 1
 ---
 

@@ -1,4 +1,5 @@
 ---
+title: "Matplotlib: Basic Plotting"
 sort: 0
 ---
 
@@ -25,6 +26,10 @@ y = [4,2,0]
 plt.plot(x,y)
 plt.show()
 ```
-![WorkshopImage 1](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop1.png)
+![WorkshopImage 1](/assets/images/tfi/basics%20plt/workshop1.png)
 
 It is important to note that the order of the variables matter when using `plt.plot()`. In our example, since we want our `x` variable to be on the x-axis and `y` variable to be on the y-axis, the command is `plt.plot(x,y)`. If we want our `x` variable to be on the y-axis and `y` variable on the x-axis, the command would look like `plt.plot(y,x)`!
+
+## Lessons in this Module
+
+{% include list.liquid all=true %}

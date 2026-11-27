@@ -1,4 +1,5 @@
 ---
+title: "Visualisation of Data using R"
 sort: 1
 ---
 
@@ -56,7 +57,7 @@ With this dataset, a hypothesis that we could reasonably come up with is that `S
 ```R
 plot(iris$Sepal.Length, iris$Petal.Width)
 ```
-![SLvsPw](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/irisSepalvsPetal.jpg)
+![SLvsPw](/assets/images/irisSepalvsPetal.jpg)
 
 1. `plot()` takes in many arguments, but 2 are necessary for a meaningful plot: *the x and y values*. The arguments must either be provided in that order (x then y, as shown in our example here) or explicitly defined as `x = iris$Sepal.Length, y= iris$Petal.Width` in the brackets.
 2. Alternatively, `plot(iris$Petal.Width ~ iris$Sepal.Width)` would work as well as it takes the form of  `plot(y ~ x)` which is a model formula. 
@@ -67,7 +68,7 @@ Awesome! There seems to be some sort of association. What if we want to explore 
 ```R
 pairs(iris, panel = panel.smooth)
 ``` 
-![irisPairsPlot](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/pairsiris.jpg)
+![irisPairsPlot](/assets/images/pairsiris.jpg)
 
 It seems that `Petal.Length` and `Petal.Width` has the strongest positive association with each other. This is to be expected as we would expect a flower with a longer petal length to have a longer petal width as well.
 
@@ -79,7 +80,7 @@ Before we proceed any further, it is important in any experiment that we have a 
 Lets say we had a basic research question "Are the lengths of the petals associated with the lengths of sepal in _I. setosa_, _I. versicolor_, and _I. virginica_?" So while we're doing data collection, we collected many other variables as well (see table above).
 
 After data collection, we can plot `Sepal.Length` against `Petal.Length`.
-![SLvsPL](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/irisSepalLvsPetalL.jpg)
+![SLvsPL](/assets/images/irisSepalLvsPetalL.jpg)
 
 It seems that Petal Length and Sepal Length do have a linear positive correlation with each other!
 
@@ -109,7 +110,7 @@ iris_PetalLengthvsSepalLength = ggplot(iris, aes(x=Sepal.Length, y = Petal.Lengt
 iris_PetalLengthvsSepalLength
 ```
 
-![blankggplot](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/Blankggplot2.jpg)
+![blankggplot](/assets/images/Blankggplot2.jpg)
 
 As you can tell, the plot is blank! This is because we only told `ggplot` to initialise a blank canvas, the next thing we want `ggplot` to do is to add our points! We can do this by using this `geom_point()`:
 
@@ -124,7 +125,7 @@ iris_PetalLengthvsSepalLength = iris_PetalLengthvsSepalLength + geom_point()
 #Like always lets view iris_PetalLengthvsSepalLength
 iris_PetalLengthvsSepalLength
 ```
-![geompointExample](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PetalLengthvsSepalLength.jpg)
+![geompointExample](/assets/images/iris_PetalLengthvsSepalLength.jpg)
 
 
 Great, this is the exact same graph as above. Except this has **COLOUR**. There are a few things we can do to make this graph look more purposeful. For your information, `geom_point()` can take an additional argument to change the shape and size of your dots if they ever look too small! You can experiment with it yourself, it'll look something like this `geom_point(size = 5, shape = 21)`
@@ -153,7 +154,7 @@ iris_PetalLengthvsSepalLength = iris_PetalLengthvsSepalLength + theme(axis.title
 #Like always lets view iris_PetalLengthvsSepalLength
 iris_PetalLengthvsSepalLength
 ```
-![Change_Label_Size](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/PLvsSLChangeSize.jpg)
+![Change_Label_Size](/assets/images/PLvsSLChangeSize.jpg)
 
 
 `theme(axis.text=element_text(size=20))` changes the numbers on the x- and y-axis whereas `theme(axis.title=element_text(size=25))` changes the size of the x- and y-axis labels!
@@ -181,7 +182,7 @@ iris_PetalLengthvsSepalLength = iris_PetalLengthvsSepalLength + xlab('Length of 
 #Like always lets view iris_PetalLengthvsSepalLength
 iris_PetalLengthvsSepalLength
 ```
-![Renamed_Axis_include_units](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PetalLengthvsSepalLengthAxisLabels.jpg)
+![Renamed_Axis_include_units](/assets/images/iris_PetalLengthvsSepalLengthAxisLabels.jpg)
 
 Now with one look, readers can get an idea of what the graph is about. But to make it even clearer, we will need to add a title to the graph:
 
@@ -208,7 +209,7 @@ iris_PetalLengthvsSepalLength = iris_PetalLengthvsSepalLength + theme(plot.subti
 #Like always lets view iris_PetalLengthvsSepalLength
 iris_PetalLengthvsSepalLength
 ```
-![Added_TitlenSubtitle](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLvsSLTitle.jpg)
+![Added_TitlenSubtitle](/assets/images/iris_PLvsSLTitle.jpg)
 
 
 > Editor note: I had to increase the size of the graph here while saving so I changed the size of the points by using the command `geom_point(size = 4)`
@@ -247,11 +248,11 @@ iris_PetalLengthvsSepalLength
 #stat_smooth(method='lm', se = FALSE) instead of stat_smooth(method='lm')
 #the method = 'lm' here specifies which model to fit the data with!
 ```
-![Added_stat_smooth_line](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLvsSLLMline.jpg)
+![Added_stat_smooth_line](/assets/images/iris_PLvsSLLMline.jpg)
 
 Let us compare with our base graph from earlier to the one we have now!
 
-![comparison_base_ggplot](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/comparisonggplotbase.png)
+![comparison_base_ggplot](/assets/images/comparisonggplotbase.png)
 
 With one look, readers can tell exactly what they are looking at and what message you would want them to takeaway! In this case, as `Sepal Length` increases, `Petal Length` increases. This is important, as the use of graphs (and graphics) can greatly assist the audience in learning or understanding the story you want them to take away.
 
@@ -325,7 +326,7 @@ grid.arrange(iris_PetalvsSpecies,iris_SepalvsSpecies,ncol=2)
 #There are fancier ways of arranging your graphs using grid.arrange() using matrices
 #But I will not be covering it here as it will take very long
 ```
-![grid_arrange_boxplots](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PetalvsSpeciesvsSepal.jpg)
+![grid_arrange_boxplots](/assets/images/iris_PetalvsSpeciesvsSepal.jpg)
 
 It is clear that there is some form of association between both `Sepal.Length` and `Petal.Length` and `Species`, with _I. virginicca_ having the longest `Petal.Length` and `Sepal.Length` and _I. Setosa_ having the shortest.
 
@@ -369,7 +370,7 @@ iris_PLSL_col = ggplot(iris, aes(x=Sepal.Length, y = Petal.Length, col = Species
 
 #If you would like to group by shape, the argument col can be changed from col to shape.                           
 ```
-![group_by_species](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col.jpg)
+![group_by_species](/assets/images/iris_PLSL_col.jpg)
 
 It seems like all three species of _Iris_ are positively associated. With red being _I. Setosa_, green being _I. Versicolor_ and blue being _I. virginica_. There is one thing left! Thats right, the legend size. Lets fix that real quick
 
@@ -380,7 +381,7 @@ iris_PLSL_col = iris_PLSL_col + theme(legend.text = element_text(size = 20)) + t
 
 iris_PLSL_col
 ```
-![Rescaled_Legend](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col_legend.jpg)
+![Rescaled_Legend](/assets/images/iris_PLSL_col_legend.jpg)
 
 We are done! With a quick glance, anyone can immediately understand the following points:
 
@@ -422,7 +423,7 @@ If I would want to explore another variable that I have collected, I would gener
 
 To illustrate this point, I added another grouping factor of `Sepal.Width` for colour and shifted `Species` to shape.
 
-![bad_too_much_sepal_width](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col_bad.jpg)
+![bad_too_much_sepal_width](/assets/images/iris_PLSL_col_bad.jpg)
 
 
 With only a quick glance, you cannot tell much. This example serves to show that "more isn't always better" and that the way the data is presented would aid in the readability of your point.
@@ -430,7 +431,7 @@ With only a quick glance, you cannot tell much. This example serves to show that
 Now, this is a really exagerrated example of what **NOT** to do...
 
 
-![Why_Did_I_do_dis](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col_ascinine.jpg)
+![Why_Did_I_do_dis](/assets/images/iris_PLSL_col_ascinine.jpg)
 
 Theres just too much text / useless information which could have been in a table and it distracts the reader from the main point of the graph, notwithstanding the overlapping of text affecting readability.
 
@@ -498,7 +499,7 @@ birthwt_hist = ggplot(birthwt, aes(x=bwt)) +
 birthwt_hist
 ```
 
-![birthwt_hist](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_hist.jpg)
+![birthwt_hist](/assets/images/Hist/birthwt_hist.jpg)
 
 Now that we have a basic histogram, we can roughly tell that the baby birth weight (g) (`bwt`) is higher when mothers are not smoking (`smoke = 0`). 
 
@@ -532,7 +533,7 @@ birthwt_histR = ggplot(birthwt, aes(x=bwt)) +
            theme(plot.title  = element_text(size=30)) +
            theme(strip.text = element_text(size = 20))
 ```
-![birthwt_histR](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_histR.jpg)
+![birthwt_histR](/assets/images/Hist/birthwt_histR.jpg)
 
 This is much clearer now!
 
@@ -573,7 +574,7 @@ geom_histogram(position="dodge", alpha=0.4)+
 birthwt_histc
 ```
 
-![birthwt_histc](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_histc.jpg)
+![birthwt_histc](/assets/images/Hist/birthwt_histc.jpg)
 
 ### Histogram Presentations: Colour Selection / Focusing
 
@@ -611,7 +612,7 @@ geom_histogram(position="dodge", alpha=0.4)+
 birthwt_histc1
 ```
 
-![birthwt_histc1](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_histc1.jpg)
+![birthwt_histc1](/assets/images/Hist/birthwt_histc1.jpg)
 
 This way, we can highlight just the Non-Smokers!
 
@@ -647,7 +648,7 @@ geom_histogram(position="dodge", alpha=0.4)+
 birthwt_histc2
 ```
 
-![birthwt_histc1](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_histc2.jpg)
+![birthwt_histc1](/assets/images/Hist/birthwt_histc2.jpg)
 
 ## Grouped Bar Charts
 
@@ -695,7 +696,7 @@ birthwt_bar = ggplot(birthwt, aes(x = raceF, y=bwt, fill=smokeR)) +
 birthwt_bar
 ```
 
-![birthwt_bar](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_bar.jpg)
+![birthwt_bar](/assets/images/Hist/birthwt_bar.jpg)
 
 We are almost done! With a quick glance, anyone can immediately understand the following points:
 
@@ -758,6 +759,6 @@ birthwt_bareb = ggplot(df2 , aes(x = raceF, y=bwt, fill=smokeR)) +
 birthwt_bareb
 ```
 
-![birthwt_bareb](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Hist/birthwt_bareb.jpg)
+![birthwt_bareb](/assets/images/Hist/birthwt_bareb.jpg)
 
 > Editor note: Even though you could observe such things in a graph, proper statistical testing needs to be done to conclude if  the differences are significant!

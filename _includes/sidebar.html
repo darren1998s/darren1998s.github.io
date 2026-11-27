@@ -1,0 +1,44 @@
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-scroll">
+    {% for section in site.data.navigation %}
+      {% assign section_open = false %}
+      {% if page.url contains section.url %}
+        {% assign section_open = true %}
+      {% endif %}
+      <div class="nav-group {% if section_open %}is-open{% endif %}">
+        <a class="nav-group-title {% if page.url == section.url %}is-current{% endif %}" href="{{ section.url | relative_url }}">
+          <span>{{ section.title }}</span>
+        </a>
+        <ul class="nav-list">
+          {% for item in section.items %}
+            {% assign is_current = false %}
+            {% if page.url == item.url %}
+              {% assign is_current = true %}
+            {% endif %}
+            <li class="nav-item">
+              <a class="nav-link {% if is_current %}is-current{% endif %}" href="{{ item.url | relative_url }}">
+                {{ item.title }}
+              </a>
+              {% if item.subitems %}
+                <ul class="nav-sublist">
+                  {% for sub in item.subitems %}
+                    {% assign sub_current = false %}
+                    {% if page.url == sub.url %}
+                      {% assign sub_current = true %}
+                    {% endif %}
+                    <li>
+                      <a class="nav-sublink {% if sub_current %}is-current{% endif %}" href="{{ sub.url | relative_url }}">
+                        {{ sub.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>

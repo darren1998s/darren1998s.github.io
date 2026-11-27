@@ -1,4 +1,5 @@
 ---
+title: "Logistic Map & Population Dynamics"
 sort: 1
 ---
 
@@ -93,7 +94,7 @@ plt.show()
 ```
 
 
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Logistic%20Map/output_4_0.png)
+![png](/assets/images/Logistic%20Map/output_4_0.png)
 
 
 ### Simplifying the workflow
@@ -174,7 +175,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_8_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_8_0.png)
 
 
 If we relate this new crab model to the original fibonacci crab model, intuitively we know that this is more realistic.
@@ -202,7 +203,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_10_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_10_0.png)
 
 
 Just like how intuition has told us, the fibonacci crab model predicts the population to grow geometrically and there would be infinite crabs given infinite time. Whereas, according to the density dependence model, given infinite time, the population of crabs would stay constant.
@@ -233,7 +234,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_12_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_12_0.png)
 
 
 This is interesting. It seems like if we introduce a change in population (pertubation), the system still grows to a certain point. This is called a stable equilibrium!
@@ -271,7 +272,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_14_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_14_0.png)
 
 
 An interesting thing we can do now is to vary the value of `a` and check the dynamics!
@@ -290,7 +291,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_16_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_16_0.png)
 
 
 Cool, by increasing the value of `a = 2.9`, we can see some interesting oscilations. However, these oscilations do not last forever. As we increased `max_t = 50`, we can see that these oscilations start to **dampen** and eventually reach the state previously explored :)
@@ -317,7 +318,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_18_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_18_0.png)
 
 
 At `a = 3.1` it seems that the system will exhibit some sort of cyclical behaviour after a period of time. If we zoom in to this area of the graph, we can inspect it more closely!
@@ -342,7 +343,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_20_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_20_0.png)
 
 
 This is remarkable. At this value of `a = 3.1`, there seems to be a stable limit cycle. More specifically, a stable two-cycle. We can conclude that this is a stable two-cycle system because as plotted above, the points on the graph fall into 1 of the two lines.
@@ -376,7 +377,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_22_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_22_0.png)
 
 
 Now instead of 1 stable equilibrium or a stable 2-cycle system, we are presented with a stable 4-cycle system! We can tell this is the case as all the points will intersect with one of the 4 horizontal lines in this order:
@@ -413,7 +414,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_24_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_24_0.png)
 
 
 On first glance, there does not seem to be any stable system seen. Maybe if we try to align these points denoted in dashed-orange lines together, we would see something.
@@ -436,7 +437,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_26_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_26_0.png)
 
 
 This is very interesting, it does not seem that at `a = 3.9` exhibits any stable cycle even after increasing `max_t`. We see similar patterns being repeated then they are no longer observed. Let us recap all the graphs we have generated so far!
@@ -465,7 +466,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_28_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_28_0.png)
 
 
 We have seen these graphs where 3 out of 4 values of `a` generated a stable equilibrium / cycles. Let us explore, if the inital conditions `A0` would affect anything.
@@ -492,7 +493,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_30_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_30_0.png)
 
 
 As expected, for the three out of four systems, the system equilibriated at their stable equilibrium or stable-cycles.
@@ -542,7 +543,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Logistic%20Map/output_32_0.png?raw=true)
+![png](/assets/images/Logistic%20Map/output_32_0.png)
 
 
 ## References

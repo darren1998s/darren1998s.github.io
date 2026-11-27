@@ -1,4 +1,5 @@
 ---
+title: "Daily New Cases (Differencing)"
 sort: 4
 ---
 
@@ -781,7 +782,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Time/output_11_0.png)
+![png](/assets/images/tfi/apply%20covid/Time/output_11_0.png)
     
 
 

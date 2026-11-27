@@ -1,4 +1,5 @@
 ---
+title: "Assessing COVID-19 Measures"
 sort: 5
 ---
 
@@ -408,7 +409,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Assessment/output_5_0.png)
+![png](/assets/images/tfi/apply%20covid/Assessment/output_5_0.png)
     
 
 
@@ -482,7 +483,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Assessment/output_8_0.png)
+![png](/assets/images/tfi/apply%20covid/Assessment/output_8_0.png)
     
 
 
@@ -528,7 +529,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Assessment/output_10_0.png)
+![png](/assets/images/tfi/apply%20covid/Assessment/output_10_0.png)
     
 
 

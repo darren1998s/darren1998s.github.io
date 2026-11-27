@@ -1,4 +1,5 @@
 ---
+title: "COVID-19 SIR Model with Mask Wearing"
 sort: 2
 ---
 # SIR (Susceptible, Infected, Recovered) Model with mask wearing)
@@ -133,7 +134,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Covid%20with%20Mask/output_1_0.png?raw=true)
+![png](/assets/images/Covid%20with%20Mask/output_1_0.png)
 
 
 ## SIR model with Mask Wearing
@@ -194,7 +195,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Covid%20with%20Mask/output_3_0.png?raw=true)
+![png](/assets/images/Covid%20with%20Mask/output_3_0.png)
 
 
 One thing we can see straight away from the graph is that there are still a substantial number of susceptible people after the epidemic. This is not the case in our previous model! Thus it is important to analyse how effective mask wearing is!
@@ -264,7 +265,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Covid%20with%20Mask/output_5_0.png?raw=true)
+![png](/assets/images/Covid%20with%20Mask/output_5_0.png)
 
 
 ## Analysis

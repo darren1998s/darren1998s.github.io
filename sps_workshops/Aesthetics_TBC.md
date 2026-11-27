@@ -1,3 +1,8 @@
+---
+title: "Choosing the Right Graph"
+sort: 3
+---
+
 # Data Visualisation: When to use what graph?
 
 **Authors:** [Darren Teo](https://www.linkedin.com/in/darren-teo-3125871a1/), [Hillson Hung](https://www.linkedin.com/in/hillson-hung/)

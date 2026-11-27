@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      &copy; {{ site.time | date: "%Y" }} <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">{{ site.author.name }}</a>
+      · NUS Life Sciences &amp; Special Programme in Science
+    </p>
+    <div class="footer-links">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/DS_files/' | relative_url }}">Data Science</a>
+      <a href="{{ '/sps_workshops/' | relative_url }}">Workshops</a>
+      <a href="{{ '/tfi_files/' | relative_url }}">TFI Curriculum</a>
+      <a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Search Modal -->
+<div class="search-modal" id="search-modal" hidden aria-modal="true" role="dialog" aria-label="Search documentation">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="search-input" placeholder="Search projects, models, R & Python guides..." autocomplete="off">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Close search">&times;</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <p class="search-hint">Type a keyword such as <code>autoencoder</code>, <code>SIR</code>, <code>ggplot</code>, or <code>pandas</code>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Expanded figure">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>

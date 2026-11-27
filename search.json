@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+  {% assign pages_list = site.pages | where_exp: "p", "p.title != nil" %}
+  {% assign first = true %}
+  {% for p in pages_list %}
+    {% if p.url != "/404.html" and p.url != "/search.json" and p.url != "/robots.txt" %}
+      {% unless first %},{% endunless %}
+      {% assign first = false %}
+      {
+        "title": {{ p.title | jsonify }},
+        "url": {{ p.url | relative_url | jsonify }},
+        "section": {{ p.dir | jsonify }},
+        "excerpt": {{ p.content | strip_html | strip_newlines | truncate: 220 | jsonify }}
+      }
+    {% endif %}
+  {% endfor %}
+]

@@ -1,31 +1,33 @@
-title: jekyll-rtd-theme
-description: Just another documentation theme compatible with GitHub Pages
-url: "darren1998s.github.io"
-theme: null
+title: "Darren Teo"
+subtitle: "Data Science, Computational Biology & Workshops"
+description: "Projects, scientific modelling notebooks, and data visualisation workshops in Python and R by Darren Teo (NUS Life Sciences & Special Programme in Science)."
+url: "https://darren1998s.github.io"
+baseurl: ""
+lang: en
 
-# debug:
-#   compress: true
-#   dist: false
-#   shortcodes: true
+author:
+  name: "Darren Teo"
+  linkedin: "https://www.linkedin.com/in/darren-teo-3125871a1/"
+  github: "https://github.com/darren1998s"
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax
+  hard_wrap: false
 
 readme_index:
   with_frontmatter: true
 
-plugins:
-  - jemoji
-  - jekyll-avatar
-  - jekyll-mentions
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: doc
 
 exclude:
-  - Makefile
-  - CNAME
   - LICENSE
-  - update.sh
-  - Gemfile
-  - Gemfile.lock
-  - requirements.txt
-  - node_modules
-  - package.json
-  - package-lock.json
-  - webpack.config.js
-  - jekyll-rtd-theme.gemspec
+  - HW Simulation project.ipynb
+  - "*.csv"

@@ -1,13 +1,10 @@
 ---
+title: "TFI Python & COVID-19 Workshops"
 sort: 4
 ---
 
-# TFI Workshop Files
+# TFI Python & COVID-19 Data Workshops
 
-```
-{% raw %}{% include list.liquid all=true %}{% endraw %}
-
-{% include list.liquid all=true %}
-```
+A structured, hands-on curriculum progressing from core `matplotlib` plotting fundamentals to exploratory analysis with `pandas`, culminating in real-world COVID-19 time series analysis and spotting misleading visualisations.
 
 {% include list.liquid all=true %}

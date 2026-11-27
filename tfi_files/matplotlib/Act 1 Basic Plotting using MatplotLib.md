@@ -1,4 +1,5 @@
 ---
+title: "Act 1: Markers, Linestyles & Colours"
 sort: 1
 ---
 
@@ -16,7 +17,7 @@ y = [4,2,0]
 plt.plot(x,y, marker = '*',linestyle = 'dashed',color = 'r')
 plt.show()
 ```
-![WorkshopImage2](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop2.png)
+![WorkshopImage2](/assets/images/tfi/basics%20plt/workshop2.png)
 
 Using the same plot and values, we can also change the size of the points / marker using `markersize`, the width of the line using `linewidth` and changing the colour using the hex colour code.
 ```python
@@ -26,7 +27,7 @@ y = [4,2,0]
 plt.plot(x,y , marker='*', linestyle = 'dashed', color = '#ff0000', markersize = 12, linewidth = 5)
 plt.show()
 ```
-![WorkshopImage3](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop3.png)
+![WorkshopImage3](/assets/images/tfi/basics%20plt/workshop3.png)
 
 Assuming now we have a third variable `z` and we want to plot 'z against x' on the same graph. We can make use of the various aesthetic arguments shown before to differentiate the plots! 
 ```python
@@ -39,5 +40,5 @@ plt.plot(x,y , marker='*', linestyle = 'dashed', color = '#ff0000', markersize =
 plt.plot(x,z , marker='.', linestyle = '-', color = '#00ff00', markersize = 10, linewidth = 1)
 plt.show()
 ```
-![WorkshopImage4](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop4.png)
+![WorkshopImage4](/assets/images/tfi/basics%20plt/workshop4.png)
 

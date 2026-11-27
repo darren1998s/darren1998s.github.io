@@ -1,1 +1,40 @@
-{%- include common/core/list.liquid -%}
+{% assign matched_section = nil %}
+{% for section in site.data.navigation %}
+  {% if page.dir == section.url %}
+    {% assign matched_section = section %}
+  {% endif %}
+{% endfor %}
+
+{% if matched_section %}
+<div class="section-cards">
+  {% for item in matched_section.items %}
+  <div class="section-card">
+    <a class="section-card-title" href="{{ item.url | relative_url }}">{{ item.title }} &rarr;</a>
+    {% if item.summary %}
+    <p class="section-card-desc">{{ item.summary }}</p>
+    {% endif %}
+    {% if item.subitems %}
+    <ul class="section-sublinks">
+      {% for sub in item.subitems %}
+      <li><a href="{{ sub.url | relative_url }}">{{ sub.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+{% for section in site.data.navigation %}
+  {% for item in section.items %}
+    {% if page.dir == item.url and item.subitems %}
+    <div class="section-cards">
+      {% for sub in item.subitems %}
+      <div class="section-card">
+        <a class="section-card-title" href="{{ sub.url | relative_url }}">{{ sub.title }} &rarr;</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+<div class="docs-shell">
+  {% include sidebar.html %}
+
+  <main class="docs-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {% for section in site.data.navigation %}
+        {% if page.url contains section.url %}
+          <span class="crumb-sep">/</span>
+          {% if page.url == section.url %}
+            <span class="crumb-current">{{ section.title }}</span>
+          {% else %}
+            <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+            {% for item in section.items %}
+              {% if item.subitems and page.url contains item.url %}
+                <span class="crumb-sep">/</span>
+                {% if page.url == item.url %}
+                  <span class="crumb-current">{{ item.title }}</span>
+                {% else %}
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                  <span class="crumb-sep">/</span>
+                  <span class="crumb-current">{{ page.title }}</span>
+                {% endif %}
+              {% elsif page.url == item.url %}
+                <span class="crumb-sep">/</span>
+                <span class="crumb-current">{{ page.title | default: item.title }}</span>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <article class="markdown-body" id="doc-content">
+      {{ content }}
+    </article>
+
+    <nav class="pager" id="doc-pager" aria-label="Page navigation"></nav>
+  </main>
+
+  <aside class="toc-rail" aria-label="On this page">
+    <div class="toc-sticky">
+      <p class="toc-title">On this page</p>
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </aside>
+</div>

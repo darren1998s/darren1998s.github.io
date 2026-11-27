@@ -1,4 +1,5 @@
 ---
+title: "Act 5: Other Graphical Plots"
 sort: 5
 ---
 
@@ -40,7 +41,7 @@ ax[2].legend()
 
 plt.show()
 ```
-![WorkshopImage13](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop13.png)
+![WorkshopImage13](/assets/images/tfi/basics%20plt/workshop13.png)
 
 ## Histograms
 What if you would like a histogram? Since histograms makes use of only one variable and then plots their frequency, naturally the syntax would be a little different. The function `plt.hist()` takes in arguments `x` which is the dataset you would like to visualise and `bins`. `bins` specify how many discrete columns your dataset would be split into.
@@ -62,7 +63,7 @@ plt.ylabel('Frequency')
 plt.title('Histogram of height distribution')
 plt.show()
 ```
-![WorkshopImage14](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop14.png)
+![WorkshopImage14](/assets/images/tfi/basics%20plt/workshop14.png)
 
 ## Boxplots
 Similarly, we could use the same mock data as before and plot a boxplot to visualise the median and the different quartiles of our data. This can be done using `plt.boxplot()`
@@ -77,4 +78,4 @@ plt.boxplot(H)
 plt.ylabel('Height')
 plt.show()
 ```
-![WorkshopImage15](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop15.png)
+![WorkshopImage15](/assets/images/tfi/basics%20plt/workshop15.png)

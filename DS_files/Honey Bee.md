@@ -1,4 +1,5 @@
 ---
+title: "Honey Bee Colony Population Dynamics"
 sort: 3
 ---
 
@@ -99,7 +100,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Honey%20Bee/output_1_0.png?raw=true)
+![png](/assets/images/Honey%20Bee/output_1_0.png)
 
 
 From the graph generated above, it is obvious that as the number of _H + F_ bees increases, the eclosion rate plateaus!
@@ -225,7 +226,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Honey%20Bee/output_11_0.png?raw=true)
+![png](/assets/images/Honey%20Bee/output_11_0.png)
 
 
 Nice, we now have an easy way to model everything and it seems that even if forager bees die at a rate of 24%, the number of bees equilibriate after many years.
@@ -277,7 +278,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Honey%20Bee/output_14_0.png?raw=true)
+![png](/assets/images/Honey%20Bee/output_14_0.png)
 
 
 The first thing we noticed is that the colony took longer to equilibriate and the hive and forager bees equilibriate at a lower value as compared to `m = 0.24`. This is to be expected because more bees are dying and thus the overall number of bees would decline and it will take longer to equilibriate.
@@ -354,7 +355,7 @@ plt.show()
 ```
 
 
-![png](https://github.com/darren1998s/darren1998s.github.io/blob/main/assets/images/Honey%20Bee/output_16_0.png?raw=true)
+![png](/assets/images/Honey%20Bee/output_16_0.png)
 
 
 As expected, we can tell that as mortality rate increases, the number of bees in the colony would naturally decrease. From the graph alone, we can tell that at around `m = 0.35`, the entire colony would not sustainable and have no bees left.

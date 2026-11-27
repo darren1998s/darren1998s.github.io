@@ -1,4 +1,5 @@
 ---
+title: "Histograms"
 sort: 2
 ---
 
@@ -29,7 +30,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_3_0.png)
+![png](/assets/images/tfi/pandas/exploratory/output_3_0.png)
     
 
 
@@ -52,7 +53,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_6_0.png)
+![png](/assets/images/tfi/pandas/exploratory/output_6_0.png)
     
 
 
@@ -73,7 +74,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_8_0.png)
+![png](/assets/images/tfi/pandas/exploratory/output_8_0.png)
     
 From the histogram above, we can conclude many things on first glance:
 

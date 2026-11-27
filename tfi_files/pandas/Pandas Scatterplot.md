@@ -1,4 +1,5 @@
 ---
+title: "Scatterplots"
 sort: 3
 ---
 
@@ -32,7 +33,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/scatter/output_3_0.png)
+![png](/assets/images/tfi/pandas/scatter/output_3_0.png)
     
 
 
@@ -63,7 +64,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/scatter/output_6_0.png)
+![png](/assets/images/tfi/pandas/scatter/output_6_0.png)
     
 
 

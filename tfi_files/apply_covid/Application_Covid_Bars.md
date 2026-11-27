@@ -1,4 +1,5 @@
 ---
+title: "COVID-19 Bar Charts"
 sort: 2
 ---
 
@@ -190,7 +191,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Bars/output_5_0.png)
+![png](/assets/images/tfi/apply%20covid/Bars/output_5_0.png)
     
 
 
@@ -210,7 +211,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Bars/output_7_0.png)
+![png](/assets/images/tfi/apply%20covid/Bars/output_7_0.png)
     
 
 

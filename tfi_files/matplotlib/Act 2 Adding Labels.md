@@ -1,4 +1,5 @@
 ---
+title: "Act 2: Labels, Titles & Legends"
 sort: 2
 ---
 # Giving meaning
@@ -29,7 +30,7 @@ plt.title('Title of Plot')
 plt.legend()
 plt.show()
 ```
-![WorkshopImage5](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop5.png) 
+![WorkshopImage5](/assets/images/tfi/basics%20plt/workshop5.png) 
 ### Exploring different sized Labels
 Sometimes, the size of the labels might be too big or too small. This is not a problem as we can easily change the size of these labels using `fontsize` argument while setting each label!
 ```python
@@ -45,7 +46,7 @@ plt.title('Title of Plot', fontsize = 12)
 plt.legend()
 plt.show()
 ```
-![WorkshopImage6](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop6.png) 
+![WorkshopImage6](/assets/images/tfi/basics%20plt/workshop6.png) 
 
 ### Adding Error bars 
 In this section, we would explore adding error bars for the plot to showcase the range of error presented in the graph. One would have to make the connection between points transparent by making the errorbar plot linestyle blank as seen in the code.
@@ -73,4 +74,4 @@ plt.legend()
 plt.show()
 ```
 
-![WorkshopImage7](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop7.png) 
+![WorkshopImage7](/assets/images/tfi/basics%20plt/workshop7.png) 

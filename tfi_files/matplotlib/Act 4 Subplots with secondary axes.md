@@ -1,4 +1,5 @@
 ---
+title: "Act 4: Twin Axes"
 sort: 4
 ---
 # Twin Axis
@@ -33,7 +34,7 @@ plt.suptitle('Combination graph')
 plt.show()
 ```
 
-![WorkshopImage11](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop11.png)
+![WorkshopImage11](/assets/images/tfi/basics%20plt/workshop11.png)
 
 ## Plotting Secondary X axis on the same graph 
 Like the `.twinx()` example, there is a `.twiny()` function. The utilisation of this function is the exact same as `.twinx()` except that the y-values must be the same rather than the x-valus.
@@ -61,4 +62,4 @@ ax2.legend(loc=7)
 plt.suptitle('Combination graph')
 plt.show()
 ```
-![WorkshopImage12](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop12.png)
+![WorkshopImage12](/assets/images/tfi/basics%20plt/workshop12.png)

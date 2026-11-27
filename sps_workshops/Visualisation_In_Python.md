@@ -1,4 +1,5 @@
 ---
+title: "Visualisation of Data using Python"
 sort: 2
 ---
 
@@ -11,7 +12,7 @@ sort: 2
 
 **CoLab Link**: This tutorial is also available in [Google CoLab](https://colab.research.google.com/drive/1crs8BrBetOhphMgk_j0CjRhLCjzhbht-?usp=sharing)
 
-**Other ways of visualizing data**: Since this page is not exhaustive, you can check out [data to viz](data-to-viz.com) for more ways on plotting graphs!
+**Other ways of visualizing data**: Since this page is not exhaustive, you can check out [data to viz](https://www.data-to-viz.com) for more ways on plotting graphs!
 
 # Section 1: Scatterplots, Boxplots and Grouping by Colour
 
@@ -71,7 +72,7 @@ With this dataset, a hypothesis that we could reasonably come up with is that `S
 plt.plot(iris['Sepal.Length'],iris['Petal.Width'], '.')
 plt.show()
 ```
-![SLvsPwP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/SLPWBlank.png)
+![SLvsPwP](/assets/images/Python/SLPWBlank.png)
 
 Despite how succint those lines are, there's a lot going in implicitly, so let's take a closer look:
 
@@ -84,7 +85,7 @@ Awesome! There seems to be some sort of association. What if we want to explore 
 sns.pairplot(iris)
 plt.show()
 ``` 
-![irisPairsPlotP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/pairplot.png)
+![irisPairsPlotP](/assets/images/Python/pairplot.png)
 
 It seems that `Petal.Length` and `Petal.Width` has the strongest positive association with each other. This is to be expected as we would expect a flower with a longer petal length to have a longer petal width as well.
 
@@ -101,7 +102,7 @@ After data collection, we can plot `Sepal.Length` against `Petal.Length` using `
 plt.plot(iris['Sepal.Length'],iris['Petal.Length'], '.')
 plt.show()
 ```
-![SLvsPLP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/SLPLBlank.png)
+![SLvsPLP](/assets/images/Python/SLPLBlank.png)
 
 It seems that Petal Length and Sepal Length do have a linear positive correlation with each other!
 
@@ -118,7 +119,7 @@ sns.set_theme(style="darkgrid") #This makes the graph dark and shiny by using on
 sns.scatterplot(x = 'Sepal.Length',y = 'Petal.Length', data = iris)
 plt.show()
 ```
-![geompointExampleP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/slvsplscatter.png)
+![geompointExampleP](/assets/images/Python/slvsplscatter.png)
 
 
 Great, this is the exact same graph as above. Except this has **COLOUR**. There are a few things we can do to make this graph look more purposeful.
@@ -139,7 +140,7 @@ plt.xticks(fontsize = 15)
 plt.yticks(fontsize = 15)
 plt.show()
 ```
-![Change_Label_SizeP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/scatterWithLabel%20and%20Fontsize.png)
+![Change_Label_SizeP](/assets/images/Python/scatterWithLabel%20and%20Fontsize.png)
 
 
 `plt.xticks(fontsize = 15)` and `plt.yticks(fontsize = 15)` changes the numbers on the x- and y-axis whereas `plt.xlabel("Length of Sepal (cm)", fontsize = 20)` and `plt.ylabel("Length of petal (cm)", fontsize = 20)` changes the size and name of the x- and y-axis labels. Note that the fontsizes we declared and different, and appropriately so.
@@ -158,7 +159,7 @@ plt.xticks(fontsize = 15)
 plt.yticks(fontsize = 15)
 plt.show()
 ```
-![Added_TitlenSubtitleP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/scatterWithLabel%20and%20Title.png)
+![Added_TitlenSubtitleP](/assets/images/Python/scatterWithLabel%20and%20Title.png)
 
 The code snippet `.set(title='Length of Petals (cm) vs Length of Sepals (cm))` allows each individual graph to have their own titles, and the snippet `\nof various $\it{Iris}$ flowers'` allows for a new line (specifically, the \n is a *delimiter* that is read and understood as a line break, rather than literally as `\n`. In that new line, we also italacise the word _Iris_ using `$\it{Iris}$`.
 
@@ -179,11 +180,11 @@ plt.xticks(fontsize = 15)
 plt.yticks(fontsize = 15)
 plt.show()
 ```
-![Added_stat_smooth_lineP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/scatterWithLabeland%20linreg.png)
+![Added_stat_smooth_lineP](/assets/images/Python/scatterWithLabeland%20linreg.png)
 
 Let us compare with our base graph from earlier to the one we have now!
 
-![comparison_baseSNS}](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/comparisonsns.png)
+![comparison_baseSNS}](/assets/images/Python/comparisonsns.png)
 
 With one look, readers can tell exactly what they are looking at and what message you would want them to takeaway! In this case, as `Sepal Length` increases, `Petal Length` increases. This is important, as the use of graphs (and graphics) can greatly assist the audience in learning or understanding the story you want them to take away.
 
@@ -208,7 +209,7 @@ plt.show()
 
 ### Plotting 2 boxplots in the same window
 
-![mergedboxplotP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/mergedbox.png)
+![mergedboxplotP](/assets/images/Python/mergedbox.png)
 
 Bummer. The boxplots seemed to have merged together! This requires the use of `matplotlib`'s subplots to handle multiple graphs at the same time.
 
@@ -229,7 +230,7 @@ sns.boxplot(x="Species", y="Petal.Length", data=iris, ax = ax3).set(title = 'Thi
 sns.boxplot(x="Species", y="Sepal.Length", data=iris, ax = ax4).set(title = 'This is ax4')
 plt.show()
 ```
-![grid_arrange_boxplotsP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/axis4plot.png)
+![grid_arrange_boxplotsP](/assets/images/Python/axis4plot.png)
 
 It is clear that there is some form of association between both `Sepal.Length` and `Petal.Length` and `Species`, with _I. virginicca_ having the longest `Petal.Length` and `Sepal.Length` and _I. Setosa_ having the shortest.
 
@@ -249,7 +250,7 @@ plt.xlabel("Length of Sepal (cm)", fontsize = 20)
 plt.ylabel("Length of petal (cm)", fontsize = 20)
 plt.show()                           
 ```
-![group_by_speciesP](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/grouping.png)
+![group_by_speciesP](/assets/images/Python/grouping.png)
 
 It seems like all three species of _Iris_ are positively associated. With red being _I. Setosa_, green being _I. Versicolor_ and blue being _I. virginica_.
 
@@ -270,7 +271,7 @@ If I would want to explore another variable that I have collected, I would gener
 
 To illustrate this point, I added another grouping factor of `Sepal.Width` for colour and shifted `Species` to shape.
 
-![bad_too_much_sepal_width](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col_bad.jpg)
+![bad_too_much_sepal_width](/assets/images/iris_PLSL_col_bad.jpg)
 
 
 With only a quick glance, you cannot tell much. This example serves to show that "more isn't always better" and that the way the data is presented would aid in the readability of your point.
@@ -278,7 +279,7 @@ With only a quick glance, you cannot tell much. This example serves to show that
 Now, this is a really exagerrated example of what **NOT** to do...
 
 
-![Why_Did_I_do_dis](https://raw.githubusercontent.com/nus-sps/workshops-R/main/assets/images/iris_PLSL_col_ascinine.jpg)
+![Why_Did_I_do_dis](/assets/images/iris_PLSL_col_ascinine.jpg)
 
 Theres just too much text / useless information which could have been in a table and it distracts the reader from the main point of the graph, notwithstanding the overlapping of text affecting readability.
 
@@ -334,7 +335,7 @@ sns.displot(birthwt, x="bwt").set(title='Frequency of Baby Birth Weight (g)')
 plt.show()
 ```
 
-![basic_histPy](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/basic_histPy.png)
+![basic_histPy](/assets/images/Python/Bar%20Hist/basic_histPy.png)
 
 In order to split `bwt` into two categories of smokers `smoke = 0` and `smoke = 1`, the following code can be used:
 
@@ -345,7 +346,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![grouped_histpy](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/grouped_histpy.png)
+![grouped_histpy](/assets/images/Python/Bar%20Hist/grouped_histpy.png)
 
 As you can tell, people might not instantly understand what it means by `smoke = 0` or `smoke = 1`, so we would need to change the categories a little bit using `pandas`.
 
@@ -371,7 +372,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![renamed_grouped_histpy](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/renamed_grouped_histpy.png)
+![renamed_grouped_histpy](/assets/images/Python/Bar%20Hist/renamed_grouped_histpy.png)
 
 ## Histograms: grouping with colours
 
@@ -385,7 +386,7 @@ sns.displot(birthwt, x="bwt",multiple="dodge", hue = 'Smoking Status')
 plt.show()
 ```
 
-![grouped_hist_colourpy](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/grouped_hist_colourpy.png)
+![grouped_hist_colourpy](/assets/images/Python/Bar%20Hist/grouped_hist_colourpy.png)
 
 ### Histogram Presentations: Colour Selection / Focusing
 
@@ -399,7 +400,7 @@ sns.displot(birthwt, x="bwt",multiple="dodge", hue = 'Smoking Status', palette={
 plt.show()
 ```
 
-![grouped_hist_colourpy_palette1](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/grouped_hist_colourpy_palette1.png)
+![grouped_hist_colourpy_palette1](/assets/images/Python/Bar%20Hist/grouped_hist_colourpy_palette1.png)
 
 This way, we can highlight just the Non-Smokers!
 
@@ -411,7 +412,7 @@ sns.displot(birthwt, x="bwt",multiple="dodge", hue = 'Smoking Status', palette={
 plt.show()
 ```
 
-![grouped_hist_colourpy_palette2](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/grouped_hist_colourpy_palette2.png)
+![grouped_hist_colourpy_palette2](/assets/images/Python/Bar%20Hist/grouped_hist_colourpy_palette2.png)
 
 ## Grouped Bar Charts
 
@@ -443,6 +444,6 @@ sns.catplot(x="Race", y="bwt", hue="Smoking Status", kind="bar", ci = 68, capsiz
 plt.show()
 ```
 
-![barchartpy](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/Python/Bar%20Hist/barchartpy.png)
+![barchartpy](/assets/images/Python/Bar%20Hist/barchartpy.png)
 
 # End

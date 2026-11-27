@@ -1,4 +1,5 @@
 ---
+title: "Boxplots & Scatter Matrix"
 sort: 4
 ---
 
@@ -36,7 +37,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/bp%20sm/output_3_0.png)
+![png](/assets/images/tfi/pandas/bp%20sm/output_3_0.png)
     
 
 
@@ -64,6 +65,6 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/bp%20sm/output_6_0.png)
+![png](/assets/images/tfi/pandas/bp%20sm/output_6_0.png)
     
 

@@ -1,4 +1,5 @@
 ---
+title: "Act 3: Subplots & Multiple Axes"
 sort: 3
 ---
 ## Subplots
@@ -18,7 +19,7 @@ ax[0].plot(x, y, label = 'first plot', color = 'r')
 ax[1].plot(x, z, label = 'second plot', color = 'b')
 plt.show()
 ```
-![WorkshopImage 8](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop8.png)
+![WorkshopImage 8](/assets/images/tfi/basics%20plt/workshop8.png)
 
 ### Title and label generation  
 In a single plot, `plt.xlabel()`,`plt.ylabel()` and `plt.title()` are used to generate labels for the x-axis, y-axis and title respectively. 
@@ -52,7 +53,7 @@ ax[1].legend()
 plt.suptitle('Title of Figure')
 plt.show()
 ```
-![WorkshopImage 9](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop9.png)
+![WorkshopImage 9](/assets/images/tfi/basics%20plt/workshop9.png)
 
 ### Additional formatting
 As seen from the previous graph, the formatting of the space between figures requires some fixing. For example, 'y-axis of Blue' clipped into the other graph!
@@ -85,5 +86,5 @@ ax[1].legend()
 plt.suptitle('Title of Figure', fontsize = 36)
 plt.show()
 ```
-![WorkshopImage10](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/basics%20plt/workshop10.png)
+![WorkshopImage10](/assets/images/tfi/basics%20plt/workshop10.png)
 

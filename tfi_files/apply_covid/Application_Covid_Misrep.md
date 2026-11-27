@@ -1,4 +1,5 @@
 ---
+title: "Misrepresentations of COVID-19 Data"
 sort: 6
 ---
 
@@ -62,7 +63,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Misrepp/output_1_0.png)
+![png](/assets/images/tfi/apply%20covid/Misrepp/output_1_0.png)
     
 
 
@@ -111,7 +112,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Misrepp/output_3_0.png)
+![png](/assets/images/tfi/apply%20covid/Misrepp/output_3_0.png)
     
 
 
@@ -520,7 +521,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Misrepp/output_11_0.png)
+![png](/assets/images/tfi/apply%20covid/Misrepp/output_11_0.png)
     
 
 

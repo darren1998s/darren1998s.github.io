@@ -1,4 +1,5 @@
 ---
+title: "COVID-19 Time Series"
 sort: 3
 ---
 
@@ -519,7 +520,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Time/output_8_0.png)
+![png](/assets/images/tfi/apply%20covid/Time/output_8_0.png)
     
 
 
@@ -541,7 +542,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/apply%20covid/Time/output_10_0.png)
+![png](/assets/images/tfi/apply%20covid/Time/output_10_0.png)
     
 
 

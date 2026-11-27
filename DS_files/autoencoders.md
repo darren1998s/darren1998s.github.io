@@ -1,4 +1,5 @@
 ---
+title: "Deep Learning Autoencoders for scRNA-seq"
 sort: 5
 ---
 

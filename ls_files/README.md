@@ -1,4 +1,5 @@
 ---
+title: "Life Sciences Journey (NUS)"
 sort: 3
 ---
 

@@ -1,4 +1,5 @@
 ---
+title: "AY19/20: Year 1 in Life Sciences"
 sort: 1
 ---
 

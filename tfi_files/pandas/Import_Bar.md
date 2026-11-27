@@ -1,4 +1,5 @@
 ---
+title: "Importing Data & Bar Charts"
 sort: 1
 ---
 
@@ -117,7 +118,7 @@ df['Species'].value_counts().plot(kind='bar')
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_3_1.png)
+![png](/assets/images/tfi/pandas/exploratory/output_3_1.png)
     
 
 
@@ -141,7 +142,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_5_0.png)
+![png](/assets/images/tfi/pandas/exploratory/output_5_0.png)
     
 
 
@@ -226,7 +227,7 @@ plt.show()
 
 
     
-![png](https://raw.githubusercontent.com/darren1998s/darren1998s.github.io/main/assets/images/tfi/pandas/exploratory/output_9_0.png)
+![png](/assets/images/tfi/pandas/exploratory/output_9_0.png)
     
 From the barchart above, we can conclude many things on first glance:
 
