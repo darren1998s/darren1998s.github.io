@@ -1,7 +1,7 @@
 - title: "Data Science Projects"
   url: "/DS_files/"
   badge: "Modelling & ML"
-  description: "Scientific modelling, dynamical systems, ecological statistics, and deep learning for single-cell transcriptomics."
+  description: "Scientific modelling, quantitative finance simulations, ecological statistics, and deep learning for single-cell transcriptomics."
   items:
     - title: "Logistic Map & Population Dynamics"
       url: "/DS_files/Logistic%20Map.html"
@@ -18,9 +18,12 @@
     - title: "Deep Learning Autoencoders for scRNA-seq"
       url: "/DS_files/autoencoders.html"
       summary: "Unsupervised dimensionality reduction and UMAP clustering of CBMC transcriptomes."
-    - title: "Intra-Year Drawdowns & Market Fake-Outs"
+    - title: "S&P 500 Top-N Winner-Picking Backtest (1990–2024)"
       url: "/DS_files/reddit_analysis.html"
-      summary: "Empirical ETF analysis of intra-year max drawdowns, fake-out recovery rates, and DCA backtesting."
+      summary: "Point-in-time backtest, dividend-accounting audit, and Singapore WHT drag on mega-cap concentration."
+    - title: "Why Passive Investing Won't Make You Rich"
+      url: "/DS_files/investments_wont_make_you_rich.html"
+      summary: "Savings rate vs. return simulations, $1M inflation erosion, and Monte Carlo volatility drag."
 
 - title: "NUS-SPS Workshops"
   url: "/sps_workshops/"

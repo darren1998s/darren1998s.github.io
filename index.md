@@ -97,5 +97,27 @@ title: "Home"
         <p>Recreating and correcting real-world dual-axis and unsorted-date chart misrepresentations in Matplotlib.</p>
       </div>
     </a>
+
+    <a class="featured-card" href="{{ '/DS_files/reddit_analysis.html' | relative_url }}">
+      <div class="featured-thumb">
+        <img src="{{ '/assets/images/reddit_analysis/equity_curves_combined.png' | relative_url }}" alt="S&amp;P 500 Top-N Winner-Picking Backtest equity curves" loading="lazy">
+      </div>
+      <div class="featured-body">
+        <span class="featured-tag">Quantitative Finance · Python</span>
+        <h3>S&amp;P 500 Top-N Winner-Picking Backtest</h3>
+        <p>35-year point-in-time backtest, total-return benchmark audit, and Singapore dividend WHT impact analysis.</p>
+      </div>
+    </a>
+
+    <a class="featured-card" href="{{ '/DS_files/investments_wont_make_you_rich.html' | relative_url }}">
+      <div class="featured-thumb">
+        <img src="{{ '/assets/images/investments_wont_make_you_rich/shovel_vs_return.png' | relative_url }}" alt="Savings rate versus rate of return simulation" loading="lazy">
+      </div>
+      <div class="featured-body">
+        <span class="featured-tag">Personal Finance · Python</span>
+        <h3>Why Passive Investing Won't Make You Rich</h3>
+        <p>Compounding math, savings-rate dominance, inflation purchasing-power erosion, and Monte Carlo volatility drag.</p>
+      </div>
+    </a>
   </div>
 </section>
