@@ -99,6 +99,17 @@ title: "Home"
       </div>
     </a>
 
+    <a class="featured-card" href="{{ '/DS_finance/dca_vs_market_timing.html' | relative_url }}">
+      <div class="featured-thumb">
+        <img src="{{ '/assets/images/timing_vs_dca/06_dca_vs_timing_winrates.png' | relative_url }}" alt="DCA Only vs 5 Market Timers win-rate heatmap across 46 years of VFINX" loading="lazy">
+      </div>
+      <div class="featured-body">
+        <span class="featured-tag">Data Science · Finance</span>
+        <h3>Can You Beat a Time Traveller? DCA vs. Market Timers</h3>
+        <p>46 years of VFINX rolling windows pitting monthly DCA against dip snipers, 90/10 warchests, and peak buyers.</p>
+      </div>
+    </a>
+
     <a class="featured-card" href="{{ '/DS_files/autoencoders.html' | relative_url }}">
       <div class="featured-thumb">
         <img src="{{ '/DS_files/autoencoder_figs/GSE100866.png' | relative_url }}" alt="UMAP clustering of CBMC scRNA-seq data" loading="lazy">

@@ -50,6 +50,9 @@
     - title: "Intra-Year Drawdowns & The 65% Fake-Out Rate"
       url: "/DS_finance/intrayear_drawdowns.html"
       summary: "174 ticker-years across SPY, QQQ, IWM, EFA, EEM, GLD, and VT showing 65.4% recovery odds."
+    - title: "DCA vs. 5 Market Timers (Time Traveller Test)"
+      url: "/DS_finance/dca_vs_market_timing.html"
+      summary: "46-year VFINX rolling test pitting monthly DCA against Time Travellers, dip snipers, and 90/10 warchests."
 
 - title: "NUS-SPS Workshops"
   url: "/sps_workshops/"
