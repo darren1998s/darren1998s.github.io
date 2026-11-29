@@ -52,7 +52,7 @@
       summary: "174 ticker-years across SPY, QQQ, IWM, EFA, EEM, GLD, and VT showing 65.4% recovery odds."
     - title: "Just DCA vs. 5 Market Timers (Time Traveller Test)"
       url: "/DS_finance/dca_vs_market_timing.html"
-      summary: "36-year VFINX unadjusted NAV & dividend backtest pitting Just DCA against Time Travellers, no-foresight dip buyers, and 80/20 warchests."
+      summary: "46-year VFINX unadjusted NAV & dividend backtest pitting Just DCA against Time Travellers, no-foresight dip buyers, and 80/20 warchests."
 
 - title: "NUS-SPS Workshops"
   url: "/sps_workshops/"
