@@ -105,8 +105,8 @@ title: "Home"
       </div>
       <div class="featured-body">
         <span class="featured-tag">Data Science · Finance</span>
-        <h3>Can You Beat a Time Traveller? DCA vs. Market Timers</h3>
-        <p>46 years of VFINX rolling windows pitting monthly DCA against dip snipers, 90/10 warchests, and peak buyers.</p>
+        <h3>Can You Beat a Time Traveller? Just DCA vs. Market Timers</h3>
+        <p>36 years of unadjusted VFINX + real dividend payouts pitting Just DCA against no-foresight dip buyers, 80/20 warchests, and peak starts.</p>
       </div>
     </a>
 
