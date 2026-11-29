@@ -91,11 +91,21 @@ Zooming in on all **382 rolling 15-year windows (`$180,000` contributed)** shows
 
 ## 4. Real Case Studies: Why Rules Break Down Without a Crystal Ball
 
-![Real Historical Case Studies: Why Single Backtests Mislead and Rules Need No Crystal Ball](/assets/images/timing_vs_dca/11_case_studies_winners_losers.png)
+Rather than cherry-picking one lucky decade, looking at three real historical windows individually shows both the portfolio growth and the exact buys and idle cash piling up behind the scenes.
+
+![Case Study 1: Rare 5-Year Peak-Buyer Win (Mar 1998 to Mar 2003)](/assets/images/timing_vs_dca/11a_case_study_1998_2003_peak_win.png)
+
+In **Case Study 1 (March 1998–March 2003, `3%` cash, `$60k` put in)**, we see one of the rare `5.2%` of 5-year windows where **Only Buys at the Peak** beat Just DCA (`$52,680` vs. `$44,138`). Looking at the bottom panels makes the fluke obvious: the Peak Buyer made just `3` trades (`$5k`, `$12k`, and `$8k` at the 1998, 1999, and 2000 tops), and because no new peak arrived after 2000 before the window closed, they accidentally sat in `$37,397` of cash earning a risk-free `3%` while Just DCA kept buying down into 2002.
+
+![Case Study 2: Bull Market Starves Crash Waiters (Nov 1990 to Nov 2000)](/assets/images/timing_vs_dca/11b_case_study_1990_2000_bull_starves.png)
+
+In **Case Study 2 (November 1990–November 2000, `0%` cash, `$120k` put in)**, `VFINX` went nearly seven years (`Jan 1991–Oct 1997`) without a `-10%` correction from its 52-week high. That starved the **Rule-Based `-10%` Buyer** into hoarding an `$82k` pile of idle cash until October 1997 (averaging `$29,348` idle across the decade) before finishing way behind at **`$194,902`** vs. **`$323,553`** for Just DCA (and `$309,517` for the Professional Trader).
+
+![Case Study 3: Best Crash Decade Ever (Apr 1999 to Apr 2009)](/assets/images/timing_vs_dca/11c_case_study_1999_2009_crash_decade.png)
+
+In **Case Study 3 (April 1999–April 2009, `0%` cash, `$120k` put in)**, we look at the single most favorable crash decade in the entire dataset. Here, the crystal-ball **Professional Trader** made just `7` perfectly timed buys (including `$32k` at the Oct 2002 trough and `$23k` at the Mar 2009 trough) to beat Just DCA (`$104,913` vs. `$90,236`). Yet look at the bottom right panel for the realistic **Rule-Based `-10%` Buyer**: without knowing where the real bottom is, they made `66` buys, dumped `$61k` immediately on the first `-10%` drop in early 2008, rode the rest of the `-56.6%` crash down, and **still lost to Just DCA (`$84,410` vs. `$90,236`)**.
 
 ![Chronological 10-Year Rolling Performance (Jan 1980-Oct 2026)](/assets/images/timing_vs_dca/08_timing_over_time_10y.png)
-
-Looking at three real windows explains why single backtests mislead people. In **Mar 1998–Mar 2003** (left panel, `5.2%` of 5Y windows at `3%` cash), the Peak Buyer accidentally beat Just DCA (`$52.7k` vs. `$44.1k`) only because no new peak arrived after 2000 before the window ended. In **Nov 1990–Nov 2000** (center), `VFINX` went `6.75 years` without a `-10%` dip, starving crash waiters while Just DCA hit `$323.6k` vs. `$194.9k` for the Rule-Based `-10%` Buyer. Even in **Apr 1999–Apr 2009** (right, the single best crash decade ever), where the crystal-ball Professional Trader beat Just DCA (`$104.9k` vs. `$90.2k`), the realistic **Rule-Based `-10%` Buyer still lost (`$84.4k` vs. `$90.2k`)**, because buying at the first `-10%` drop in 2000 and 2008 meant riding the rest of a `-50%` crash down after sitting out 1999 in cash.
 
 ---
 
