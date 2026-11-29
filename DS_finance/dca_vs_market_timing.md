@@ -83,9 +83,9 @@ Take away that crystal ball so the dip buyer follows a real rule (**Rule-Based `
 
 Over **30 years (`0%` cash)**, **Just DCA** earned **`9.28% p.a.`** vs. **`10.46% p.a.`** for a literal **Time Traveller**, a median gap of `1.18%` per year (`1.68% p.a.` at `3%` cash). Meanwhile, the crystal-ball **Professional Trader** earned within `0.05%–0.16%` per year of Just DCA over three decades (congratulations on timing 53 dips for an extra 0.1% a year). Without foresight, the **Rule-Based `-10%` Buyer** trailed Just DCA by **`0.97%–1.20%` per year** (`20.2%–25.7%` ending wealth over 30Y), and the **80/20 Warchest** trailed by **`0.40%–0.50%` per year** (`7.9%–10.0%` ending wealth over 30Y).
 
-![10-Year Rolling Ending Wealth and Full Outperformance Range](/assets/images/timing_vs_dca/07_dca_vs_timing_wealth_gap.png)
+![15-Year Rolling Ending Wealth and Full Outperformance Range](/assets/images/timing_vs_dca/07_dca_vs_timing_wealth_gap.png)
 
-Even **Only Buys at the Peak** still turned `$120k` into **`$153k`** (`$165k` at `3%` cash) over 10 years, and turned `$360k` into **`$1.05M`** (`$1.14M` at `3%` cash) over 30 years compared to **`$1.81M`** for Just DCA. Notice also how the **80/20 Warchest** and **Rule-Based `-10%` Buyer** sit completely to the right of the `0%` tie line: neither beat 100% Just DCA in a single 10-year window since 1980.
+Zooming in on all **382 rolling 15-year windows (`$180,000` contributed)** shows the exact spread: at `0%` cash yield, **Just DCA** finished ahead at **`$411k`** versus **`$402k`** for the crystal-ball Professional Trader (winning `59.4%` of windows), while at `3%` cash yield HYSA interest pushed the Professional Trader slightly ahead (`$412k` vs. `$411k`). Even **Only Buys at the Peak** still turned `$180k` into **`$257k`** (`$282k` at `3%` cash) over 15 years, and turned `$360k` into **`$1.05M`** (`$1.14M` at `3%` cash) over 30 years compared to **`$1.81M`** for Just DCA. Notice also how the **80/20 Warchest** and **Rule-Based `-10%` Buyer** sit completely to the right of the `0%` tie line: neither beat 100% Just DCA in a single 15-year window since 1980.
 
 ---
 
