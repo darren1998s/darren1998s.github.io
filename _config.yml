@@ -31,4 +31,3 @@ exclude:
   - .agents
   - LICENSE
   - HW Simulation project.ipynb
-  - "*.csv"
