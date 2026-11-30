@@ -49,6 +49,7 @@ def apply_chart_style():
         'font.family': 'sans-serif',
         'font.sans-serif': ['Segoe UI', 'DejaVu Sans', 'Arial'],
         'text.color': '#1F2937',
+        'text.parse_math': False,
         'axes.labelcolor': '#1F2937',
         'xtick.color': '#374151',
         'ytick.color': '#374151',

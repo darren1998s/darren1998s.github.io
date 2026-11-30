@@ -72,8 +72,8 @@ def plot_split_case(data, ym_str, yrs, cr, kinds, fname, suptitle, subtitle_top)
     axT = fig.add_subplot(gs[0, :])
     for kind in kinds:
         col, lbl, ls = META[kind]
-        axT.plot(dt, res[kind]['vals'], color=col, lw=2.3, ls=ls, label=f"{lbl} (End: \\${res[kind]['end']:,.0f})")
-    axT.plot(dt, np.linspace(1, K, len(dt)), color=SLATE, ls=':', lw=1.5, label=f'Total Cash Contributed (\\${K:,}k)')
+        axT.plot(dt, res[kind]['vals'], color=col, lw=2.3, ls=ls, label=f"{lbl} (End: ${res[kind]['end']:,.0f})")
+    axT.plot(dt, np.linspace(1, K, len(dt)), color=SLATE, ls=':', lw=1.5, label=f'Total Cash Contributed (${K:,}k)')
     axT.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, p: f'${x:.0f}k'))
     axT.xaxis.set_major_locator(mdates.YearLocator(2 if yrs >= 8 else 1)); axT.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
     axT.set_ylabel('Portfolio Value ($k)', fontsize=10.2, fontweight='bold')
@@ -98,17 +98,29 @@ def plot_split_case(data, ym_str, yrs, cr, kinds, fname, suptitle, subtitle_top)
             sizes = np.clip(np.array([b[1] for b in buys]) / (320.0 if K == 120 else 160.0), 16, 200)
             ax.scatter([b[0] for b in buys], [b[2] for b in buys], color=col, edgecolor='white', lw=0.65, s=sizes, alpha=0.92, zorder=4)
             if kind != 'DCA':
+                placed_dts = []
                 for b_dt, b_amt, b_px in sorted(buys, key=lambda x: x[1], reverse=True)[:3]:
-                    dy = 15 if kind == 'Peak' else -18
-                    ax.annotate(f'\\${b_amt/1000:.0f}k', xy=(b_dt, b_px), xytext=(0, dy), textcoords='offset points',
-                                ha='center', fontsize=7.8, fontweight='bold', color=col, arrowprops=dict(arrowstyle='-', color=col, lw=0.8))
+                    near = any(abs((pd.Timestamp(b_dt) - pd.Timestamp(p)).days) < 180 for p in placed_dts)
+                    if kind == 'Peak':
+                        ox, oy = (0, 15)
+                    elif b_amt >= 50000:
+                        ox, oy = (-24, 15)
+                    elif near:
+                        ox, oy = (12, 16)
+                    else:
+                        ox, oy = (0, -19)
+                    placed_dts.append(b_dt)
+                    ax.annotate(f'${b_amt/1000:.0f}k', xy=(b_dt, b_px), xytext=(ox, oy), textcoords='offset points',
+                                ha='center', fontsize=7.8, fontweight='bold', color=col,
+                                bbox=dict(boxstyle='round,pad=0.10', facecolor='white', edgecolor='none', alpha=0.82),
+                                arrowprops=dict(arrowstyle='-', color=col, lw=0.8))
         ax.set_ylim(px_min, px_max); ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, p: f'${x:.0f}'))
         ax.xaxis.set_major_locator(mdates.YearLocator(2 if yrs >= 8 else 1)); ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
         if idx_k == 0: ax.set_ylabel('VFINX Unadj. NAV ($)', fontsize=9.6, fontweight='bold')
         else: ax.set_yticklabels([])
         ax.grid(True, alpha=0.7)
         ax.set_title(f"2) {lbl.split(' (')[0]}: {len(buys)} Buys", fontsize=10.4, fontweight='bold', loc='left', pad=5)
-        ax.text(0.02, 0.87, f"Avg Idle Cash: \\${res[kind]['avg_cash']:,.0f}\nEnd Cash: \\${res[kind]['end_cash']:,.0f}",
+        ax.text(0.02, 0.87, f"Avg Idle Cash: ${res[kind]['avg_cash']:,.0f}\nEnd Cash: ${res[kind]['end_cash']:,.0f}",
                 transform=ax.transAxes, fontsize=8.0, fontweight='bold', color=col,
                 bbox=dict(boxstyle='round,pad=0.25', facecolor='white', edgecolor=col, alpha=0.92))
 
@@ -124,13 +136,13 @@ def main(data=None):
     if data is None:
         data = load_vfinx_data()
     plot_split_case(data, '1998-03', 5, 0.03, ['Peak', 'DCA'], '11a_case_study_1998_2003_peak_win.png',
-                    'Case Study 1: Rare 5-Year Peak-Buyer Win (Mar 1998 to Mar 2003, \\$60k Put In, 3% Cash Yield)',
+                    'Case Study 1: Rare 5-Year Peak-Buyer Win (Mar 1998 to Mar 2003, $60k Put In, 3% Cash Yield)',
                     'After the 2000 top, Peak Buyer accidentally stayed in 3% cash while Just DCA kept buying down')
     plot_split_case(data, '1990-11', 10, 0.0, ['DCA', 'Pro5', 'Rule10'], '11b_case_study_1990_2000_bull_starves.png',
-                    'Case Study 2: Bull Market Starves Crash Waiters (Nov 1990 to Nov 2000, \\$120k Put In, 0% Cash Yield)',
+                    'Case Study 2: Bull Market Starves Crash Waiters (Nov 1990 to Nov 2000, $120k Put In, 0% Cash Yield)',
                     'Nearly 7 years without a -10% dip left Rule-Based -10% Buyer holding cash until Oct 1997')
     plot_split_case(data, '1999-04', 10, 0.0, ['Pro5', 'DCA', 'Rule10'], '11c_case_study_1999_2009_crash_decade.png',
-                    'Case Study 3: Best Crash Decade Ever (Apr 1999 to Apr 2009, \\$120k Put In, 0% Cash Yield)',
+                    'Case Study 3: Best Crash Decade Ever (Apr 1999 to Apr 2009, $120k Put In, 0% Cash Yield)',
                     'Crystal ball Pro Trader won by timing bottoms, yet realistic Rule-Based -10% STILL lost to Just DCA')
     print('Generated split case-study charts (11a, 11b, 11c).')
 

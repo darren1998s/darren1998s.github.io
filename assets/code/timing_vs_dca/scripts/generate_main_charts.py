@@ -60,9 +60,9 @@ def make_05b_meet_strategies(data):
         ('TT',     PURPLE, '1. True Time Traveller',             'Buys in uptrends; hoards cash & divs for exact daily lows'),
         ('Pro5',   PINK,   '2. Professional Trader (>=5% Drops)', 'Holds cash & divs until exact bottom of each >=5% drop'),
         ('Rule10', SKY,    '3. Rule-Based -10% Buyer (No Foresight)', 'Holds cash & divs; buys on 1st day VFINX hits -10% from 52w high'),
-        ('WC80',   TEAL,   '4. 80% DCA + 20% Warchest (-10% Dip)', 'Buys \\$800/mo + deploys \\$200/mo & div cash whenever >=10% down'),
+        ('WC80',   TEAL,   '4. 80% DCA + 20% Warchest (-10% Dip)', 'Buys $800/mo + deploys $200/mo & div cash whenever >=10% down'),
         ('Peak',   RED,    '5. Only Buys at the Peak',           'Holds cash & divs until exact top right before >=10% drops'),
-        ('DCA',    NAVY,   '6. Just DCA (Benchmark)',            'Buys \\$1,000 every 1st trading day + reinvests dividends instantly'),
+        ('DCA',    NAVY,   '6. Just DCA (Benchmark)',            'Buys $1,000 every 1st trading day + reinvests dividends instantly'),
     ]
     for idx_p, (ax, (key, col, title, sub)) in enumerate(zip(axes.flatten(), cfg)):
         buys, ch, ev, ac = traces[key]
@@ -82,9 +82,9 @@ def make_05b_meet_strategies(data):
             reg = [(b[0], b[2]) for b in buys if b[3] == 'dca']
             wc_small = [(b[0], b[2]) for b in buys if b[3] == 'wc' and b[1] <= 950]
             wc_big = [(b[0], b[1], b[2]) for b in buys if b[3] == 'wc' and b[1] > 950]
-            ax.scatter([r[0] for r in reg], [r[1] for r in reg], color=NAVY, s=15, alpha=0.55, zorder=3, label='\\$800 monthly DCA (120x)')
+            ax.scatter([r[0] for r in reg], [r[1] for r in reg], color=NAVY, s=15, alpha=0.55, zorder=3, label='$800 monthly DCA (120x)')
             ax.scatter([s[0] for s in wc_small], [s[1] for s in wc_small], color=col, edgecolor='white', lw=0.6, s=42, zorder=4, label=f'Warchest fire while >=10% down ({len(wc_small)}x)')
-            ax.scatter([d[0] for d in wc_big], [d[2] for d in wc_big], color=col, edgecolor='white', lw=0.9, s=115, zorder=5, label=f'Warchest lump fire >\\$950 ({len(wc_big)}x)')
+            ax.scatter([d[0] for d in wc_big], [d[2] for d in wc_big], color=col, edgecolor='white', lw=0.9, s=115, zorder=5, label=f'Warchest lump fire >$950 ({len(wc_big)}x)')
             ax.legend(loc='upper left', fontsize=7.3, frameon=True, facecolor='white')
         else:
             sizes = np.clip(np.array([b[1] for b in buys]) / 220.0, 16, 185)
@@ -92,18 +92,18 @@ def make_05b_meet_strategies(data):
         if key in ('TT', 'Pro5', 'Rule10', 'Peak'):
             for dt, amt, px, _ in sorted(buys, key=lambda x: x[1], reverse=True)[:3]:
                 dy = -19 if key != 'Peak' else 17
-                ax.annotate(f'\\${amt/1000:.0f}k', xy=(dt, px), xytext=(0, dy), textcoords='offset points',
+                ax.annotate(f'${amt/1000:.0f}k', xy=(dt, px), xytext=(0, dy), textcoords='offset points',
                             ha='center', fontsize=7.6, fontweight='bold', color=col,
                             arrowprops=dict(arrowstyle='-', color=col, lw=0.8))
         ax.set_ylim(140, 790); ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, p: f'${x:.0f}'))
         ax.xaxis.set_major_locator(mdates.YearLocator(2)); ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
         ax.grid(True, alpha=0.7)
         ax.set_title(f'{title}\n{sub_full}', fontsize=10.2, fontweight='bold', loc='left', pad=6)
-        ax.text(0.02, 0.63 if key == 'WC80' else 0.90, f'End: \\${ev:,.0f}  |  Avg Idle Cash: \\${ac:,.0f}',
+        ax.text(0.02, 0.63 if key == 'WC80' else 0.90, f'End: ${ev:,.0f}  |  Avg Idle Cash: ${ac:,.0f}',
                 transform=ax.transAxes, fontsize=8.2, fontweight='bold', color=col,
                 bbox=dict(boxstyle='round,pad=0.25', facecolor='white', edgecolor=col, alpha=0.92))
 
-    fig.suptitle('Meet the 6 Strategies: How Each One Actually Buys VFINX (Oct 2016 to Oct 2026, \\$1,000/mo)', fontsize=13.8, fontweight='bold', y=0.985)
+    fig.suptitle('Meet the 6 Strategies: How Each One Actually Buys VFINX (Oct 2016 to Oct 2026, $1,000/mo)', fontsize=13.8, fontweight='bold', y=0.985)
     fig.text(0.01, 0.006, 'Source: VFINX unadjusted NAV + dividends (Jan 1980 to Oct 2026 data; 0% cash yield shown). Just DCA reinvests dividends immediately; timers hold dividends as cash until trigger.', fontsize=8.3, color=SLATE)
     plt.tight_layout(rect=[0, 0.02, 1, 0.96])
     plt.savefig(os.path.join(OUT_DIR, '05b_meet_the_5_investors.png'), dpi=200)
@@ -174,7 +174,8 @@ def make_07_wealth_dist_15y(results):
         axR.plot([p10, p90], [yp, yp], color=c, lw=6.5, alpha=0.35, zorder=2)
         axR.plot([p25, p75], [yp, yp], color=c, lw=11.5, alpha=0.85, zorder=3)
         axR.scatter([p50], [yp], color='white', edgecolor=c, s=64, lw=2.2, zorder=4)
-        axR.text(p100 + 2.2, yp, f'Med {p50:+.1f}%', va='center', fontsize=8.8, fontweight='bold', color=c)
+        x_lbl = max(p100 + 2.2, 2.5)
+        axR.text(x_lbl, yp, f'Med {p50:+.1f}%', va='center', fontsize=8.8, fontweight='bold', color=c)
     axR.axvline(0, color='#111827', lw=1.4)
     axR.set_yticks(y_r); axR.set_yticklabels([labels[k] for k in comp], fontsize=9.5, fontweight='bold')
     axR.set_xlim(-42, 112); axR.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
@@ -300,14 +301,14 @@ def make_10_warchest_drawdowns(data, results):
         mdd_stats[yrs] = (np.median(mdd_dl), np.median(mdd_wl), np.percentile(mdd_dl, 10), np.percentile(mdd_wl, 10))
 
     fig, (axL, axR) = plt.subplots(1, 2, figsize=(15.2, 5.9))
-    axL.plot(dt_20, dd_d, color=NAVY, lw=2.1, label=f'Just DCA (MaxDD: {dd_d.min():.1f}%, End: \\${vals_d[-1]:,.0f})')
-    axL.plot(dt_20, dd_w, color=TEAL, lw=2.0, ls='--', label=f'80/20 Warchest, 3% cash (MaxDD: {dd_w.min():.1f}%, End: \\${vals_w[-1]:,.0f})')
+    axL.plot(dt_20, dd_d, color=NAVY, lw=2.1, label=f'Just DCA (MaxDD: {dd_d.min():.1f}%, End: ${vals_d[-1]:,.0f})')
+    axL.plot(dt_20, dd_w, color=TEAL, lw=2.0, ls='--', label=f'80/20 Warchest, 3% cash (MaxDD: {dd_w.min():.1f}%, End: ${vals_w[-1]:,.0f})')
     fire_rel = [fd - s0 for fd in fire_dates]
     axL.scatter(dt_20[fire_rel], dd_w[fire_rel], color=TEAL, edgecolor='white', s=38, zorder=5, label=f'80/20 Warchest fired ({len(fire_rel)}x)')
     axL.xaxis.set_major_locator(mdates.YearLocator(1)); axL.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
     axL.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0)); axL.set_ylim(-33, 2)
     axL.set_ylabel('Portfolio Drawdown from Peak (%)', fontsize=10, fontweight='bold')
-    axL.set_title('Complete 2020 to 2023 Double-Crash Cycle (\\$48k Put In)\nBoth Portfolios Drop Almost Identically (-28.4% vs -28.4%)', fontsize=10.8, fontweight='bold')
+    axL.set_title('Complete 2020 to 2023 Double-Crash Cycle ($48k Put In)\nBoth Portfolios Drop Almost Identically (-28.4% vs -28.4%)', fontsize=10.8, fontweight='bold')
     axL.legend(loc='lower right', fontsize=8.2, frameon=True); axL.grid(True, alpha=0.7)
 
     xh = np.arange(3); bw = 0.20
@@ -372,9 +373,9 @@ def make_12_fears(data):
         ld_dates.append(v['Date_dt'].iloc[d]); ld_dca.append(sh_d * u_all[d] / 1000.0)
         ld_contrib.append(contrib_ld / 1000.0); ld_ls_tr.append(120.0 * (adj_all[d] / adj_all[i0_ld]))
 
-    axR.plot(ld_dates, ld_dca, color=NAVY, lw=2.3, label=f'Monthly Just DCA (End: \\${ld_dca[-1]:.1f}k, +{(ld_dca[-1]/120-1)*100:.1f}%)')
-    axR.plot(ld_dates, ld_contrib, color=SLATE, ls=':', lw=1.6, label='Cumulative Cash Put In (\\$120k)')
-    axR.plot(ld_dates, ld_ls_tr, color=RED, lw=2.0, ls='--', label=f'If \\$120k Invested Day 1 (End: \\${ld_ls_tr[-1]:.1f}k, {(ld_ls_tr[-1]/120-1)*100:.1f}%)')
+    axR.plot(ld_dates, ld_dca, color=NAVY, lw=2.3, label=f'Monthly Just DCA (End: ${ld_dca[-1]:.1f}k, +{(ld_dca[-1]/120-1)*100:.1f}%)')
+    axR.plot(ld_dates, ld_contrib, color=SLATE, ls=':', lw=1.6, label='Cumulative Cash Put In ($120k)')
+    axR.plot(ld_dates, ld_ls_tr, color=RED, lw=2.0, ls='--', label=f'If $120k Invested Day 1 (End: ${ld_ls_tr[-1]:.1f}k, {(ld_ls_tr[-1]/120-1)*100:.1f}%)')
     axR.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, p: f'${x:.0f}k'))
     axR.xaxis.set_major_locator(mdates.YearLocator(2)); axR.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
     axR.set_ylabel('Portfolio Value ($k)', fontsize=10, fontweight='bold')
