@@ -38,13 +38,10 @@ def trace_case(data, ym_str, yrs, cr, kinds):
             if d > i0:
                 cash *= cf
                 if divs[d] > 0 and sh > 0:
-                    if kind == 'DCA':
-                        sh += (sh * divs[d]) / unadj_c[d]
-                    else:
-                        cash += sh * divs[d]
+                    cash += sh * divs[d]
             if d < i1 and d in cs:
                 if kind == 'DCA':
-                    buys.append((dates[d], 1000.0, unadj_c[d])); sh += 1000.0 / unadj_c[d]
+                    buys.append((dates[d], 1000.0 + cash, unadj_c[d])); sh += (1000.0 + cash) / unadj_c[d]; cash = 0.0
                 else:
                     cash += 1000.0
             if d < i1:

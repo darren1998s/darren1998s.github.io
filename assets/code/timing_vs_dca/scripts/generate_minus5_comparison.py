@@ -22,15 +22,18 @@ def run_minus5_window(data, s, yrs, cash_rate):
     daily_cf = (1.0 + cash_rate) ** (1.0 / 252.0)
     contrib = 1000.0
 
-    sh_d = 0.0
+    sh_d, cash_d = 0.0, 0.0
     vd = []
     for d in range(i0, i1):
+        cash_d *= daily_cf
         if divs[d] > 0 and sh_d > 0:
-            sh_d += (sh_d * divs[d]) / unadj_c[d]
+            cash_d += sh_d * divs[d]
         if d in cset:
-            sh_d += contrib / unadj_c[d]
-        vd.append(sh_d * unadj_c[d])
-    vd.append(sh_d * unadj_c[i1])
+            sh_d += (contrib + cash_d) / unadj_c[d]
+            cash_d = 0.0
+        vd.append(sh_d * unadj_c[d] + cash_d)
+    cash_d *= daily_cf
+    vd.append(sh_d * unadj_c[i1] + cash_d)
     ad = np.array(vd)
     dca_val = float(ad[-1])
     dca_mdd = float((ad / np.maximum.accumulate(ad) - 1.0).min() * 100.0)
@@ -115,7 +118,7 @@ def main(data=None):
                 cur_start = None
         return best_yrs
 
-    print('\n=== -5% vs -10% TRIGGER COMPARISON (VFINX Jan 1980 to Oct 2026) ===')
+    print('\n=== -5% vs -10% TRIGGER COMPARISON (VFINX Jan 1980 to Nov 2026) ===')
     print(f'Trading days <= -5%:  {pct_below_5:.1f}%  | Longest drought without -5% dip:  {max_drought(0.05):.2f} yrs')
     print(f'Trading days <= -10%: {pct_below_10:.1f}%  | Longest drought without -10% dip: {max_drought(0.10):.2f} yrs')
 
@@ -171,7 +174,7 @@ def main(data=None):
     ax1.set_xticks(x); ax1.set_xticklabels([f'{y}Y' for y in horizons], fontsize=9.2, fontweight='bold')
     ax1.set_ylim(0, 118); ax1.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
     ax1.set_ylabel('How Often Just DCA Wins (%)', fontsize=9.6, fontweight='bold')
-    ax1.set_title('1) DCA Win Rate (3% Cash Yield)\n-5% Still Loses ~70% (10-20Y) & 97-99% (30Y)', fontsize=10.4, fontweight='bold')
+    ax1.set_title('1) DCA Win Rate (3% Cash Yield)\nRule -5% Loses 95% (30Y); 80/20 -5% Virtually Ties (52%)', fontsize=10.1, fontweight='bold')
     ax1.legend(loc='lower right', fontsize=7.8, frameon=True); ax1.grid(axis='y', alpha=0.7)
 
     # Panel 2: Median Annualized Return Lag (IRR edge vs Just DCA at 3% cash)
@@ -181,12 +184,13 @@ def main(data=None):
         gaps = [np.median(irrs[0.03][y]['DCA'] - irrs[0.03][y][k]) for y in horizons]
         bars = ax2.bar(x + off, gaps, width=bw * 0.90, color=c, alpha=0.90, label=lbl)
         for b, gv in zip(bars, gaps):
-            ax2.text(b.get_x() + b.get_width() / 2, gv + 0.03, f'+{gv:.2f}%', ha='center', va='bottom', fontsize=6.8, fontweight='bold', color=c, rotation=90)
+            gv_d = 0.0 if abs(gv) < 0.005 else gv
+            ax2.text(b.get_x() + b.get_width() / 2, max(gv_d, 0.0) + 0.03, f'{gv_d:+.2f}%' if gv_d != 0 else '0.00%', ha='center', va='bottom', fontsize=6.8, fontweight='bold', color=c, rotation=90)
     ax2.axhline(0, color='#111827', lw=1.2)
     ax2.set_xticks(x); ax2.set_xticklabels([f'{y}Y' for y in horizons], fontsize=9.2, fontweight='bold')
     ax2.set_ylim(0, 1.55); ax2.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=1))
     ax2.set_ylabel('Median Yearly Lag vs. Just DCA (%/yr)', fontsize=9.6, fontweight='bold')
-    ax2.set_title('2) Annualized IRR Drag (3% Cash Yield)\n-5% Shrinks Lag >10x (0.01-0.08%/yr), Still Positive', fontsize=10.4, fontweight='bold')
+    ax2.set_title('2) Annualized IRR Drag (3% Cash Yield)\n-5% Shrinks Lag to 0.00-0.08%/yr (Tiny Cushion)', fontsize=10.2, fontweight='bold')
     ax2.legend(loc='upper right', fontsize=7.8, frameon=True); ax2.grid(axis='y', alpha=0.7)
 
     # Panel 3: Max Drawdown Cushion (5Y, 10Y, 20Y at 3% cash)
@@ -209,7 +213,7 @@ def main(data=None):
     ax3.legend(loc='lower left', fontsize=7.8, frameon=True); ax3.grid(axis='y', alpha=0.7)
 
     fig.suptitle('Sensitivity Check: Swapping -10% Triggers for -5% and Below (3% Cash Yield)', fontsize=13.5, fontweight='bold', y=0.985)
-    fig.text(0.01, 0.01, 'Source: VFINX (Jan 1980 to Oct 2026). VFINX sits <= -5% on 35.3% of days (vs 21.2% for -10%), so -5% deploys much sooner, yet still loses ~70% (10Y-20Y) and 97-99% (30Y) at 3% cash.', fontsize=8.2, color=SLATE)
+    fig.text(0.01, 0.01, f'Source: VFINX (Jan 1980 to Nov 2026; dividends held in cash until each strategy next buys). -5% deploys on {pct_below_5:.1f}% of days: Rule -5% loses 95% (30Y), 80/20 -5% ties (52%) at 3% cash.', fontsize=8.1, color=SLATE)
     plt.tight_layout(rect=[0, 0.035, 1, 0.94])
     plt.savefig(os.path.join(OUT_DIR, '16_minus5_vs_minus10_comparison.png'), dpi=200)
     plt.close()

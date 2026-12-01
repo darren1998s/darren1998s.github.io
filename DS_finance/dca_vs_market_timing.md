@@ -6,32 +6,59 @@ collapse_code: true
 
 # Can You Beat a Time Traveller? I Pitted "Just DCA" Against 5 Market Timers (With Real Dividends, 1980–2026)
 
-**Author:** [Darren Teo](https://www.linkedin.com/in/darren-teo-3125871a1/) · **Dataset:** `VFINX` Unadjusted NAV & Dividend Records (January 1980–November 2026, 11,823 Trading Days, 188 Dividend Payouts)
+**Author:** [Darren Teo](https://www.linkedin.com/in/darren-teo-3125871a1/) · **Dataset:** `VFINX` Unadjusted NAV & Dividend Records (January 1980–November 2026, 11,824 Trading Days, 188 Dividend Payouts)
 
-## Executive Summary
+## Key Takeaways (TL;DR)
+
+**1. No, you cannot beat a Time Traveller, but blind monthly DCA gets remarkably close.** Across `46+` years of `VFINX` (`Jan 1980–Nov 2026`, dividends swept into monthly Day 1 buys), the median annualized gap between knowing every future low and investing `$1,000` on the first trading day of every month is just **`1.19% to 1.69% per year`** over 30 years.
+
+**2. Realistic dip-buying rules lost 100.0% of the time over 10 to 30 years.** Take away future foresight, and both the **Rule-Based `-10%` Buyer** (trailing by `0.82% to 1.39% per year` over 10Y) and the **80/20 Warchest** (trailing by `0.22% to 0.37% per year` over 10Y) lost to Just DCA in every single rolling 10, 15, 20, and 30-year window at both `0%` and `3%` cash yield, plus all 4 non-overlapping decades since 1986.
+
+**3. Nailing "every 5% bottom" is nearly impossible and barely pays.** Even with `3%` interest on cash, the crystal-ball **Professional Trader** has to guess **13 consecutive exact bottoms right over 15 years (`30` in a row over 30 years)** just to earn a median `$2k` (`0.22% per year` over 15Y; `0.17% per year` over 30Y), while still losing `55.1%` (`10Y`) and `70.9%` (`30Y`) of windows at `0%` cash yield.
+
+**4. Even Peak-Only investing crushed staying in cash, and starting right before a crash recovers fast.** Leaving cash in a `3%` savings account yielded `$580.1k` over 30 years versus `$1.14M` for **Only Buys at the Peak**. Meanwhile, starting monthly DCA on the exact `2007` and `2022` peaks recovered to profit roughly twice as fast as the market itself, and even turned the `2000–2010` Lost Decade positive (`+4.9%` vs. `-15.2%`).
+
+---
+
+## Study Design & How the Simulation Works
 
 After seeing that `-10%` pullbacks are basically an annual tax in equities ([Part 1](/DS_finance/market_crashing_part1.html) and [Intra-Year Drawdowns](/DS_finance/intrayear_drawdowns.html)), the next question newer investors always ask is whether they should hoard cash for dips, keep an 80/20 "warchest" on the side, or just blindly DCA every month no matter what. Most internet stories (like *"Bob, the World's Worst Market Timer"*) only test **one** cherry-picked 30-year window. Depending on whether you started right before a crash or right after one, one lucky window can tell you literally whatever story you want.
 
-To test this properly across **46 years** without fudging dividends, I reconstructed **VFINX's actual unadjusted daily share price** from its adjusted close and `188` quarterly dividend payout records (`January 1980–November 2026`). Why simulate every trading day instead of monthly closes? Real timers do not sit on their hands until month-end if crashes like Black Monday (`October 19, 1987`) or `October 27, 1997` drop `10%+` mid-month and bounce, and daily bars let dividends hit on their exact ex-dividend dates. In the simulation, **Just DCA** automatically reinvests every dividend on the ex-dividend date, whereas any investor waiting for signals collects paid dividends into their idle cash bucket until a buy trigger fires. Across **562 complete months** (`January 1980–October 2026`), simulating **all rolling 5Y (`502`), 10Y (`442`), 15Y (`382`), 20Y (`322`), and 30Y (`202`) windows** at `0%`, `3%`, and `5%` cash yields shows:
-
-No, you cannot beat a **True Time Traveller** (they literally know every future price), yet mindless **Just DCA** trails them by only **1.18% to 1.68% per year** over 30 years. A **Professional Trader** with crystal-ball foresight on `≥5%` bottoms actually *trails* Just DCA (`0.8%` at 10Y, `1.0%` at 30Y) at `0%` cash, and stays within `0.05%–0.16%` p.a. over 30 years. Take away that crystal ball with a realistic **Rule-Based `-10%` Buyer**, and they lose to Just DCA **100.0% of the time** across every 10–30 year window at `0%` and `3%` cash (`98.0%` at 10Y, `99.7%` at 15Y, `100.0%` at 20–30Y at `5%` cash). Even the **80% DCA + 20% Warchest** (and every other split/trigger in a 16-cell grid) lost **100.0% of the time** at `-10%` triggers while offering under `1%` drawdown protection (with all bonus sensitivity checks, chronological breakdowns, and toy method walkthroughs included in the **Bonus Analyses & Methodology Appendix** below).
+To test this properly across **nearly 47 years** without fudging dividends, I reconstructed **VFINX's actual unadjusted daily share price** from its adjusted close and `188` quarterly dividend payout records (`January 1980–November 2026`). Why simulate every trading day instead of monthly closes? Real timers do not sit on their hands until month-end if crashes like Black Monday (`October 19, 1987`) or `October 27, 1997` drop `10%+` mid-month and bounce, and daily bars let dividends accrue on their exact ex-dividend dates. For **every strategy including Just DCA**, paid dividends sit in cash earning the stated cash yield until that strategy's next buy day, so Just DCA genuinely buys only once a month on the 1st trading day instead of making extra mid-month dividend trades. Across **563 complete months** (`January 1980–November 2026`), simulating **all rolling 5Y (`503`), 10Y (`443`), 15Y (`383`), 20Y (`323`), and 30Y (`203`) windows** at `0%`, `3%`, and `5%` cash yields shows how every approach performs without cherry-picking (with shifted case studies, warchest drawdown tests, `-5%` sensitivity checks, chronological timelines, and reproducibility scripts organized in the **Bonus Analyses Appendix** below).
 
 ---
 
 ## 1. Reconstructing Unadjusted Prices & Meet the 6 Strategies
 
-Every single person receives the exact same **`$1,000` paycheck every month** (`$120k` over 10 years), tested at `0%` idle cash, `3% p.a.` HYSA/T-bill yield, and a `5% p.a.` cash sensitivity check. Across this 46-year stretch, unadjusted `VFINX` saw `53` drops of `5%+` and `19` drops of `10%+` from a prior peak.
+Every single person receives the exact same **`$1,000` paycheck on the first trading day of every month** (`$120k` over 10 years), tested at `0%` idle cash, `3% p.a.` HYSA/T-bill yield, and a `5% p.a.` cash sensitivity check, with dividends held in cash until each strategy next buys. Across this stretch since 1980, unadjusted `VFINX` saw `54` drops of `5%+` and `20` drops of `10%+` from a prior peak.
 
-1. **True Time Traveller:** Knows every future daily price. Buys when today is the lowest remaining price before the end, otherwise casually hoards cash and dividends for future crashes (like saving `$39k` for March 2020, totally realistic right?).
-2. **Professional Trader (`≥5%` Bottoms):** Has uncanny chart-reading superpowers and deploys cash and dividends on the *exact bottom day* of every `5%+` drop.
-3. **Rule-Based `-10%` Buyer (No Foresight):** Zero crystal ball. Saves `$1,000/month` plus dividends in cash and automatically buys on the very first day `VFINX` drops `10%+` below its 52-week high. This is what *"I'll just wait for a 10% correction"* actually looks like in real life.
-4. **80% DCA + 20% Warchest (`-10%` Dip):** Invests `$800/month` immediately, puts `$200/month` plus dividends into a warchest, and fires the reserve whenever `VFINX` sits `10%+` below its 52-week high.
-5. **Only Buys at the Peak:** Our cursed investor. Hoards paychecks and dividends and only buys on the exact peak day right before each `10%+` drop. (Bless their soul.)
-6. **Just DCA (Benchmark):** Throws `$1,000` into `VFINX` on the 1st trading day of every month and reinvests every dividend immediately without even opening Yahoo Finance.
+The first person is the **True Time Traveller**. They know every future daily price inside that holding window in advance. Imagine prices over six months went `$100 -> $80 -> $110 -> $125 -> $130 -> $120`: in Month 1 (`$100`) they hold `$1,000` because `$80` comes next; in Month 2 (`$80`) they buy `$2k`; in Month 3 (`$110`) every future price is higher so they deploy `$1k` immediately; and in Months 4–5 they hoard `$2k` for Month 6 (`$120`).
 
-![Meet the 6 Strategies: How Each One Actually Buys VFINX (2016-2026)](/assets/images/timing_vs_dca/05b_meet_the_5_investors.png)
+![Strategy 1 Walkthrough: True Time Traveller](/assets/images/timing_vs_dca/05a1_method_time_traveller.png)
 
-In the recent 2016–2026 decade (`0%` cash), look at panel 3 (**Rule-Based `-10%` Buyer**): without foresight, they missed the entire 2017 bull run, bought too early on the way down in 2022, finished at **`$261,170`** (trailing Just DCA's **`$272,813`**), and still ended the decade holding **`$20,382`** of stranded cash waiting for the next dip. Even the **80/20 Warchest** (panel 4) fired `36` times yet still finished behind (`$269,926` vs. `$272,813`).
+The second person is the **Professional Trader (`>=5%` Exact Bottoms)**. They cannot see every future price, but they have uncanny skill and hold all monthly cash and dividends until the exact bottom day of every `5%+` drop (`54` episodes since 1980). They skip shallow drops under `5%` (`$96` = `-4.0%`) and even skip `-6.7%` when a deeper bottom lies ahead, deploying everything strictly at the exact `$91` and `$84` bottoms.
+
+![Strategy 2 Walkthrough: Professional Trader (>=5% Exact Bottoms)](/assets/images/timing_vs_dca/05a2_method_pro_trader.png)
+
+The third person is the **Rule-Based `-10%` Buyer (No Foresight)**. Zero crystal ball: they save paychecks and dividends in cash and automatically deploy everything on the very first trading day `VFINX` drops `10%+` below its 52-week high (`$89` in Month 2 and `$88` in Month 5). While prices stay at least `10%` below high (Month 3 at `$82`), each new paycheck buys immediately on Day 1; once recovered above `-10%`, they resume holding cash.
+
+![Strategy 3 Walkthrough: Rule-Based -10% Buyer](/assets/images/timing_vs_dca/05a3_method_rule10.png)
+
+The fourth person uses a popular compromise: **80% DCA + 20% Warchest (`-10%` Dip)**. Every month they invest `$800` immediately on Day 1, park `$200` plus dividends in a warchest, and fire the entire reserve whenever `VFINX` sits `10%+` below its 52-week high (`$89` and `$88`). While prices stay `10%+` down across months (Month 3), both the `$800` slice and the `$200` slice fire on arrival.
+
+![Strategy 4 Walkthrough: 80% DCA + 20% Warchest](/assets/images/timing_vs_dca/05a4_method_warchest.png)
+
+The fifth person **Only Buys at the Peak**. Like the unluckiest investor alive, they hoard monthly paychecks and dividends in cash and deploy everything strictly on the exact peak day right before each `10%+` drop (`$100` before a `-15%` crash and `$112` before a `-13%` drop).
+
+![Strategy 5 Walkthrough: Only Buys at the Peak](/assets/images/timing_vs_dca/05a5_method_peak_buyer.png)
+
+The sixth person is **Just DCA (Benchmark)**. They ignore peaks, dips, and charts completely. Any mid-month dividends (`+$18` in Month 2, `+$28` in Month 5) simply wait in cash until the 1st trading day of the next month, when Just DCA sweeps `$1,000 + accumulated dividend cash` (`$1,018` in Month 3, `$1,028` in Month 6) into stocks in one monthly buy.
+
+![Strategy 6 Walkthrough: Just DCA (1st Trading Day Monthly Sweep)](/assets/images/timing_vs_dca/05a6_method_just_dca.png)
+
+![Meet the 6 Strategies: How Each One Actually Buys VFINX (Nov 2016-Nov 2026)](/assets/images/timing_vs_dca/05b_meet_the_5_investors.png)
+
+In the recent November 2016–November 2026 decade (`0%` cash), look at panel 3 (**Rule-Based `-10%` Buyer**): without foresight, they missed the entire 2017 bull run, bought too early on the way down in 2022, finished at **`$255,063`** (trailing Just DCA's **`$265,328`**), and still ended the decade holding **`$21,335`** of stranded cash waiting for the next dip. Even the **80/20 Warchest** (panel 4) fired `36` times yet still finished behind (`$262,868` vs. `$265,328`).
 
 ```python
 # scripts/common_vfinx.py
@@ -74,7 +101,7 @@ def get_episodes(px, dates, thresh):
     return peaks, troughs, eps
 
 
-def load_vfinx_data(start_date='1980-01-01', end_cm_date='2026-10-31'):
+def load_vfinx_data(start_date='1980-01-01', end_cm_date='2026-11-30'):
     """Load VFINX prices + dividends, reconstruct exact unadjusted NAV, and extract episodes."""
     sp = pd.read_csv(os.path.join(BASE_DIR, 'stock prices.csv'))
     dv = pd.read_csv(os.path.join(BASE_DIR, 'VFINX dividend.csv'))
@@ -122,11 +149,11 @@ def load_vfinx_data(start_date='1980-01-01', end_cm_date='2026-10-31'):
 
 ## 2. How Often Does "Just DCA" Win?
 
-![How Often Just DCA Outperforms Each Timing Strategy (Jan 1980-Oct 2026)](/assets/images/timing_vs_dca/06_dca_vs_timing_winrates.png)
+![How Often Just DCA Outperforms Each Timing Strategy (Jan 1980-Nov 2026)](/assets/images/timing_vs_dca/06_dca_vs_timing_winrates.png)
 
-Can you beat a **True Time Traveller**? **0.0%** across every horizon (turns out knowing the future is a slight edge). Give a **Professional Trader** crystal-ball foresight on exact `5%+` bottom days, and at `0%` cash Just DCA still beats them **`55.4%` of 10Y windows and `74.8%` of 30Y windows** (even at `3%` cash, where HYSA interest helped them win `64.0%` at 10Y and `99.5%` at 30Y, the dollar gap is tiny).
+Can you beat a **True Time Traveller**? **0.0%** across every horizon (turns out knowing the future is a slight edge). Give a **Professional Trader** crystal-ball foresight on exact `5%+` bottom days, and at `0%` cash Just DCA still beats them **`55.1%` of 10Y windows and `70.9%` of 30Y windows** (even at `3%` cash, where HYSA interest helped them win `65.0%` at 10Y and `100.0%` at 30Y, the dollar gap is tiny).
 
-Take away that crystal ball so the dip buyer follows a real rule (**Rule-Based `-10%` Buyer**), and their win rate collapses completely: **Just DCA beat them 100.0% of the time** across every 10, 15, 20, and 30-year window at both `0%` and `3%` cash (`98.0%` at 10Y, `99.7%` at 15Y, and `100.0%` at 20–30Y even at `5%` cash!). Both the **80/20 Warchest** and **Peak Buyer** also lost **100.0% of the time** across 10–30 years (`98.9%` at 10Y and `100.0%` at 20–30Y for 80/20 at `5%` cash). Checking all four completely non-overlapping decades from Oct 1986 to Oct 2026 (`3%` cash) confirms **Just DCA won 4 out of 4 independent decades** against the Rule-Based `-10%` Buyer, 80/20 Warchest, and Peak Buyer.
+Take away that crystal ball so the dip buyer follows a real rule (**Rule-Based `-10%` Buyer**), and their win rate collapses completely: **Just DCA beat them 100.0% of the time** across every 10, 15, 20, and 30-year window at both `0%` and `3%` cash (`97.7%` at 10Y, `99.7%` at 15Y, and `100.0%` at 20–30Y even at `5%` cash!). Both the **80/20 Warchest** and **Peak Buyer** also lost **100.0% of the time** across 10–30 years (`98.6%` at 10Y and `100.0%` at 20–30Y for 80/20 at `5%` cash). Checking all four completely non-overlapping decades from Nov 1986 to Nov 2026 (`3%` cash) confirms **Just DCA won 4 out of 4 independent decades** against the Rule-Based `-10%` Buyer, 80/20 Warchest, and Peak Buyer.
 
 ```python
 # scripts/common_vfinx.py
@@ -145,14 +172,16 @@ def run_window(data, s, yrs, cash_rate):
     daily_cf = (1.0 + cash_rate) ** (1.0 / 252.0)
     contrib = 1000.0
 
-    # Just DCA: immediate dividend reinvestment on ex-div date
-    sh_d = 0.0
+    # Just DCA: accumulate dividends in cash and deploy all available cash on 1st trading day of month
+    sh_d, cash_d = 0.0, 0.0
     for d in range(i0, i1):
+        cash_d *= daily_cf
         if divs[d] > 0 and sh_d > 0:
-            sh_d += (sh_d * divs[d]) / unadj_c[d]
+            cash_d += sh_d * divs[d]
         if d in cset:
-            sh_d += contrib / unadj_c[d]
-    dca_val = sh_d * unadj_c[i1]
+            sh_d += (contrib + cash_d) / unadj_c[d]
+            cash_d = 0.0
+    dca_val = sh_d * unadj_c[i1] + cash_d * daily_cf
 
     # True Time Traveller: future minimum remaining close inside [i0, i1]
     win_u = unadj_c[i0 : i1 + 1]
@@ -206,24 +235,26 @@ def run_window(data, s, yrs, cash_rate):
 
 ![Median Annualized Return Difference (IRR) by Horizon](/assets/images/timing_vs_dca/09b_avg_annualized_outperformance.png)
 
-| Strategy (`10Y` Rolling, `N = 442`, `$120k` Put In) | `0%` Cash Median Val | Median Wealth Edge (`DCA` vs. Them) | `0%` Cash IRR Edge | `3%` Cash IRR Edge |
+| Strategy (`10Y` Rolling, `N = 443`, `$120k` Put In) | `0%` Cash Median Val | Median Wealth Edge (`DCA` vs. Them) | `0%` Cash IRR Edge | `3%` Cash IRR Edge |
 | :--- | :---: | :---: | :---: | :---: |
-| **Just DCA (Benchmark)** | `$223,216` | `0.0%` | `0.00% p.a.` (`11.93%` IRR) | `0.00% p.a.` (`11.93%` IRR) |
-| **True Time Traveller (Daily Lows)** | `$257,792` | `-10.4%` | `-2.05% p.a.` (`14.63%` IRR) | `-2.57% p.a.` (`14.99%` IRR) |
-| **Professional Trader (`>=5%` Bottoms)** | `$217,284` | `+0.8%` | `+0.14% p.a.` (`11.43%` IRR) | `-0.31% p.a.` (`11.78%` IRR) |
-| **Rule-Based `-10%` Buyer (No Foresight)** | `$204,685` | `+7.5%` | `+1.40% p.a.` (`10.30%` IRR) | `+0.83% p.a.` (`10.85%` IRR) |
-| **80/20 Warchest (`-10%` Dip)** | `$217,848` | `+2.0%` | `+0.37% p.a.` (`11.47%` IRR) | `+0.23% p.a.` (`11.59%` IRR) |
-| **Only Buys at the Peak (`>=10%` Tops)** | `$152,908` | `+35.7%` | `+5.91% p.a.` (`4.74%` IRR) | `+4.69% p.a.` (`6.18%` IRR) |
+| **Just DCA (Benchmark)** | `$223,319` | `0.0%` | `0.00% p.a.` (`11.94%` IRR) | `0.00% p.a.` (`11.94%` IRR) |
+| **True Time Traveller (Daily Lows)** | `$257,957` | `-10.5%` | `-2.06% p.a.` (`14.64%` IRR) | `-2.58% p.a.` (`15.00%` IRR) |
+| **Professional Trader (`>=5%` Bottoms)** | `$217,484` | `+0.6%` | `+0.12% p.a.` (`11.44%` IRR) | `-0.31% p.a.` (`11.78%` IRR) |
+| **Rule-Based `-10%` Buyer (No Foresight)** | `$204,690` | `+7.4%` | `+1.39% p.a.` (`10.30%` IRR) | `+0.82% p.a.` (`10.86%` IRR) |
+| **80/20 Warchest (`-10%` Dip)** | `$218,241` | `+1.9%` | `+0.37% p.a.` (`11.51%` IRR) | `+0.22% p.a.` (`11.66%` IRR) |
+| **Only Buys at the Peak (`>=10%` Tops)** | `$153,104` | `+35.7%` | `+5.89% p.a.` (`4.76%` IRR) | `+4.68% p.a.` (`6.18%` IRR) |
 
-Over **30 years (`0%` cash)**, **Just DCA** earned **`9.28% p.a.`** vs. **`10.46% p.a.`** for a literal **Time Traveller**, a median gap of `1.18%` per year (`1.68% p.a.` at `3%` cash). Meanwhile, the crystal-ball **Professional Trader** earned within `0.05%–0.16%` per year of Just DCA over three decades (congratulations on timing 53 dips for an extra 0.1% a year). Without foresight, the **Rule-Based `-10%` Buyer** trailed Just DCA by **`0.97%–1.20%` per year** (`20.2%–25.7%` ending wealth over 30Y), and the **80/20 Warchest** trailed by **`0.40%–0.50%` per year** (`7.9%–10.0%` ending wealth over 30Y).
+Over **30 years (`0%` cash)**, **Just DCA** earned **`9.27% p.a.`** vs. **`10.46% p.a.`** for a literal **Time Traveller**, a median gap of `1.19%` per year (`1.69% p.a.` at `3%` cash). Meanwhile, the crystal-ball **Professional Trader** earned within `0.04%–0.17%` per year of Just DCA over three decades (congratulations on timing 54 dips for an extra 0.1% a year). Without foresight, the **Rule-Based `-10%` Buyer** trailed Just DCA by **`0.96%–1.19%` per year** (`20.0%–25.4%` ending wealth over 30Y), and the **80/20 Warchest** trailed by **`0.39%–0.49%` per year** (`7.7%–9.7%` ending wealth over 30Y).
 
 ![15-Year Rolling Ending Wealth and Full Outperformance Range](/assets/images/timing_vs_dca/07_dca_vs_timing_wealth_gap.png)
 
-Zooming in on all **382 rolling 15-year windows (`$180,000` contributed)** shows the exact spread: at `0%` cash yield, **Just DCA** finished ahead at **`$411k`** versus **`$402k`** for the crystal-ball Professional Trader (winning `59.4%` of windows), while at `3%` cash yield HYSA interest pushed the Professional Trader slightly ahead (`$412k` vs. `$411k`). Even **Only Buys at the Peak** still turned `$180k` into **`$257k`** (`$282k` at `3%` cash) over 15 years, and turned `$360k` into **`$1.05M`** (`$1.14M` at `3%` cash) over 30 years compared to **`$1.81M`** for Just DCA. Notice also how the **80/20 Warchest** and **Rule-Based `-10%` Buyer** sit completely to the right of the `0%` tie line: neither beat 100% Just DCA in a single 15-year window since 1980.
+Zooming in on all **383 rolling 15-year windows (`$180,000` contributed)** shows both the median ending portfolio (`0%` solid top bar and `3%` hatched bottom bar on the left) and the full percentage outperformance range of Just DCA vs. each strategy (`0%` top bar and `3%` bottom bar on the right). Even with `3%` cash interest helping timers, both the **80/20 Warchest** (`3%` min `+0.3%`) and the **Rule-Based `-10%` Buyer** (`3%` min `+1.5%`) sit completely to the right of the `0%` tie line across every single 15-year window since 1980.
+
+What about the **Professional Trader** edging ahead at `3%` cash yield (`$413k` vs. `$411k`, winning `64.2%` of 15-year windows while losing `58.7%` at `0%` cash)? Pulling off that result in real life requires nailing the exact daily bottom of every single `5%+` drop in a row cleanly: a median of **`13` consecutive exact crash bottoms** inside a 15-year window (`6` to `27` in a row) and **`30` consecutive exact bottoms** over 30 years (up to `36` in a row) without ever buying a day early or hesitating late. Even if you somehow guessed right `13` to `30` times in a row AND earned `3%` on waiting cash, the median payoff over 15 years is just **`$2k`** (`+1.9%`, or `0.22% p.a.`) and just **`0.17% p.a.`** over 30 years.
 
 ![Proof That Investing Generally Wins: Even Only Buys at the Peak Beat Cash](/assets/images/timing_vs_dca/15_peak_buyer_vs_cash_forever.png)
 
-In fact, zooming out against doing nothing shows why simply getting invested beats waiting permanently on the sidelines. Saving `$1,000/month` into a `3%` savings account forever left a median of **`$139.8k`** after 10 years, **`$327.7k`** after 20 years, and **`$580.1k`** after 30 years. Even our cursed **Only Buys at the Peak** investor (`3%` cash while waiting) turned that into **`$164.8k`** after 10 years, **`$491.2k`** after 20 years, and **`$1.14M`** after 30 years, nearly double a `3%` HYSA despite buying strictly on exact market tops before `10%+` crashes.
+In fact, zooming out against doing nothing shows why simply getting invested beats waiting permanently on the sidelines. Saving `$1,000/month` into a `3%` savings account forever left a median of **`$139.8k`** after 10 years, **`$327.7k`** after 20 years, and **`$580.1k`** after 30 years. Even our cursed **Only Buys at the Peak** investor (`3%` cash while waiting) turned that into **`$164.8k`** after 10 years, **`$491.3k`** after 20 years, and **`$1.14M`** after 30 years (`1.96x` the savings account) despite buying strictly on exact market tops before `10%+` crashes.
 
 ```python
 # scripts/common_vfinx.py & scripts/generate_story_charts.py
@@ -248,21 +279,83 @@ def cash_forever_val(yrs, rate=0.03):
 
 ---
 
-## 4. Real Case Studies: Why Rules Break Down Without a Crystal Ball
+## 4. Two Common Beginner Fears: Peak Starts & Lost Decades
 
-Rather than cherry-picking one lucky decade, looking at three real historical windows individually shows both the portfolio growth and the exact buys and idle cash piling up behind the scenes.
+![Fear 1: Starting Investing Right on the Worst Possible Peak Day](/assets/images/timing_vs_dca/12a_peak_start_crash_overlay.png)
+
+What if you start `$1,000/month` DCA on the **exact peak day** before a major crash? Notice how the grey dotted market price stays underwater for **`58` months** after the `October 9, 2007` GFC peak and **`23` months** after the `January 3, 2022` peak, whereas the dark navy Just DCA line climbs back into profit in less than half the time (**`23` months** after Oct 2007 and **`7` months** after Jan 2022). The exact same speedup held after the `Sep 2000` Dot-Com peak (`37` vs. `74` months) and `Feb 2020` COVID peak (`2` vs. `6` months), because new paychecks keep buying cheaper shares on the way down.
+
+![Fear 2: What If We Hit Another Lost Decade (Sep 2000 to Sep 2010)](/assets/images/timing_vs_dca/12b_lost_decade_2000_2010.png)
+
+And what if the market goes nowhere for ten straight years like **September 2000–September 2010**? `VFINX`'s unadjusted price fell **`29.0%`** across two back-to-back crashes, leaving a Day-1 `$120k` lump sum **down `-15.2%` (`$101.7k`)** even with dividends reinvested. Yet steady `$1,000/month` DCA accumulated cheap shares through `2001–2003` and `2008–2009` to finish positive at **`$125,864` (`+4.9%`)**, beating both the 80/20 Warchest (`$124,816` at `3%` cash) and Rule-Based `-10%` Buyer (`$121,278` at `3%` cash).
+
+```python
+# scripts/generate_main_charts.py (Peak-Start Recovery & Lost Decade)
+v = data['v_full']
+v_dt, u_all, adj_all, div_all = v['Date_dt'].values, v['Unadj'].values, v['Close'].values, v['Div'].values
+m_all = set(v.groupby('ym').head(1).index.values)
+peak_cases = [('Dot-Com\nSep 2000', '2000-09-01'), ('GFC Peak\nOct 2007', '2007-10-09'),
+              ('COVID\nFeb 2020', '2020-02-19'), ('Rate-Hike\nJan 2022', '2022-01-03')]
+ls_recs, dca_crash_recs = [], []
+for _, pstr in peak_cases:
+    s_idx = int(np.searchsorted(v_dt, np.datetime64(pstr)))
+    ls_rec = next(((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375)
+                  for d in range(s_idx + 1, len(v)) if adj_all[d] > adj_all[s_idx])
+    start_ym = v['ym'].iloc[s_idx]
+    sh, cd, contrib = 1000.0 / u_all[s_idx], 0.0, 1000.0
+    dca_pcts, dca_mos = [0.0], [0.0]
+    for d in range(s_idx + 1, len(v)):
+        if div_all[d] > 0 and sh > 0:
+            cd += sh * div_all[d]
+        if d in m_all and v['ym'].iloc[d] > start_ym:
+            sh += (1000.0 + cd) / u_all[d]
+            cd = 0.0
+            contrib += 1000.0
+        dca_pcts.append(((sh * u_all[d] + cd) / contrib - 1.0) * 100.0)
+        dca_mos.append((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375)
+    dca_pcts, dca_mos = np.array(dca_pcts), np.array(dca_mos)
+    t_idx = int(np.argmin(dca_pcts[dca_mos <= 36]))
+    ls_recs.append(ls_rec)
+    dca_crash_recs.append(next((dca_mos[k] for k in range(t_idx + 1, len(dca_pcts)) if dca_pcts[k] >= 0), dca_mos[-1]))
+
+# Sep 2000 to Sep 2010 Lost Decade
+i0_ld, i1_ld = int(np.searchsorted(v_dt, np.datetime64('2000-09-01'))), int(np.searchsorted(v_dt, np.datetime64('2010-09-01')))
+cs_ld = set(idx for idx in m_all if i0_ld <= idx < i1_ld)
+sh_d, cd, contrib_ld = 0.0, 0.0, 0.0
+for d in range(i0_ld, i1_ld + 1):
+    if d > i0_ld and div_all[d] > 0 and sh_d > 0:
+        cd += sh_d * div_all[d]
+    if d < i1_ld and d in cs_ld:
+        sh_d += (1000.0 + cd) / u_all[d]
+        cd = 0.0
+        contrib_ld += 1000.0
+```
+
+## The Takeaway
+
+Unless you own a working DeLorean, trying to outsmart monthly DCA by hoarding dry powder is mostly theatre. Even after accounting for actual unadjusted share prices, `188` historical dividend payouts swept monthly, and `3%–5%` cash interest rates across nearly `47` years, a literal **Time Traveller** only beats mindless `$1,000/month` DCA by **`1.19%–1.69%` per year** over 30 years. Even a **Professional Trader** who magically nails exact `5%+` dip bottoms must guess **`13` to `30` consecutive crash bottoms in a row** just to finish within `0.04%–0.17%` per year of Just DCA. Without a crystal ball, both the **Rule-Based `-10%` Buyer** and **80/20 Warchest** lost **100.0% of the time** over 10–30 years. Starting right before crashes breaks even roughly twice as fast with DCA, and even cursed peak-only timing nearly doubled a `3%` savings account over 30 years. Automate the monthly buy, sweep dividends into your next monthly contribution, keep your emergency cash separate, and go touch grass (with the deeper historical case studies, warchest drawdown tests, `-5%` sensitivity checks, and open-source scripts organized in the **Bonus Analyses Appendix** right below).
+
+---
+
+## Bonus Analyses, Case Studies, Warchest Tests & Methodology Appendix
+
+Everything below compiles the deeper historical case studies and warchest drawdown checks shifted out of the main post for brevity, followed by bonus sensitivity checks (`-5%` triggers, drought lengths, chronological rolling timelines), daily simulation notes, and the full open-source code bundle.
+
+### Bonus 1: Real Historical Case Studies (Why Timing Rules Break Down Without a Crystal Ball)
+
+Looking at three real historical windows individually shows both the portfolio growth and the exact buys and idle cash piling up behind the scenes.
 
 ![Case Study 1: Rare 5-Year Peak-Buyer Win (Mar 1998 to Mar 2003)](/assets/images/timing_vs_dca/11a_case_study_1998_2003_peak_win.png)
 
-In **Case Study 1 (March 1998–March 2003, `3%` cash, `$60k` put in)**, we see one of the rare `5.2%` of 5-year windows where **Only Buys at the Peak** beat Just DCA (`$52,680` vs. `$44,138`). Looking at the bottom panels makes the fluke obvious: the Peak Buyer made just `3` trades (`$5k`, `$12k`, and `$8k` at the 1998, 1999, and 2000 tops), and because no new peak arrived after 2000 before the window closed, they accidentally sat in `$37,397` of cash earning a risk-free `3%` while Just DCA kept buying down into 2002.
+In **Case Study 1 (March 1998–March 2003, `3%` cash, `$60k` put in)**, we see one of the rare `5.2%` of 5-year windows where **Only Buys at the Peak** beat Just DCA (`$52,680` vs. `$44,121`). Looking at the bottom panels makes the fluke obvious: the Peak Buyer made just `3` trades (`$5k`, `$12k`, and `$8k` at the 1998, 1999, and 2000 tops), and because no new peak arrived after 2000 before the window closed, they accidentally sat in `$37,397` of cash earning a risk-free `3%` while Just DCA kept buying down into 2002.
 
 ![Case Study 2: Bull Market Starves Crash Waiters (Nov 1990 to Nov 2000)](/assets/images/timing_vs_dca/11b_case_study_1990_2000_bull_starves.png)
 
-In **Case Study 2 (November 1990–November 2000, `0%` cash, `$120k` put in)**, `VFINX` went nearly seven years (`Jan 1991–Oct 1997`) without a `-10%` correction from its 52-week high. That starved the **Rule-Based `-10%` Buyer** into hoarding an `$82k` pile of idle cash until October 1997 (averaging `$29,348` idle across the decade) before finishing way behind at **`$194,902`** vs. **`$323,553`** for Just DCA (and `$309,517` for the Professional Trader).
+In **Case Study 2 (November 1990–November 2000, `0%` cash, `$120k` put in)**, `VFINX` went nearly seven years (`Jan 1991–Oct 1997`) without a `-10%` correction from its 52-week high. That starved the **Rule-Based `-10%` Buyer** into hoarding an `$82k` pile of idle cash until October 1997 (averaging `$29,348` idle across the decade) before finishing way behind at **`$194,902`** vs. **`$323,410`** for Just DCA (and `$309,517` for the Professional Trader).
 
 ![Case Study 3: Best Crash Decade Ever (Apr 1999 to Apr 2009)](/assets/images/timing_vs_dca/11c_case_study_1999_2009_crash_decade.png)
 
-In **Case Study 3 (April 1999–April 2009, `0%` cash, `$120k` put in)**, we look at the single most favorable crash decade in the entire dataset. Here, the crystal-ball **Professional Trader** made just `7` perfectly timed buys (including `$32k` at the Oct 2002 trough and `$23k` at the Mar 2009 trough) to beat Just DCA (`$104,913` vs. `$90,236`). Yet look at the bottom right panel for the realistic **Rule-Based `-10%` Buyer**: without knowing where the real bottom is, they made `66` buys, dumped `$61k` immediately on the first `-10%` drop in early 2008, rode the rest of the `-56.6%` crash down, and **still lost to Just DCA (`$84,410` vs. `$90,236`)**.
+In **Case Study 3 (April 1999–April 2009, `0%` cash, `$120k` put in)**, we look at the single most favorable crash decade in the entire dataset. Here, the crystal-ball **Professional Trader** made just `7` perfectly timed buys (including `$32k` at the Oct 2002 trough and `$23k` at the Mar 2009 trough) to beat Just DCA (`$104,913` vs. `$90,178`). Yet look at the bottom right panel for the realistic **Rule-Based `-10%` Buyer**: without knowing where the real bottom is, they made `66` buys, dumped `$61k` immediately on the first `-10%` drop in early 2008, rode the rest of the `-56.6%` crash down, and **still lost to Just DCA (`$84,410` vs. `$90,178`)**.
 
 ```python
 # scripts/generate_case_studies.py
@@ -283,13 +376,10 @@ def trace_case(data, ym_str, yrs, cr, kinds):
             if d > i0:
                 cash *= cf
                 if divs[d] > 0 and sh > 0:
-                    if kind == 'DCA':
-                        sh += (sh * divs[d]) / unadj_c[d]
-                    else:
-                        cash += sh * divs[d]
+                    cash += sh * divs[d]
             if d < i1 and d in cs:
                 if kind == 'DCA':
-                    buys.append((dates[d], 1000.0, unadj_c[d])); sh += 1000.0 / unadj_c[d]
+                    buys.append((dates[d], 1000.0 + cash, unadj_c[d])); sh += (1000.0 + cash) / unadj_c[d]; cash = 0.0
                 else:
                     cash += 1000.0
             if d < i1:
@@ -308,21 +398,21 @@ def trace_case(data, ym_str, yrs, cr, kinds):
     return dates[i0 : i1 + 1], unadj_c[i0 : i1 + 1], K, out
 ```
 
----
+### Bonus 2: Does an `80/20` Warchest Cushion Crashes? (Plus 16-Combo Grid Test)
 
-## 5. Does an 80/20 Warchest Protect You (or Any Other Split)?
+A common belief is that even if holding a `20%` cash warchest lags slightly in returns, keeping cash on the side must soften the blow when markets crash. Watching an **80/20 Warchest (`3%` cash)** walk through the complete **2020–2023 double-crash cycle** (`$48k` put in across COVID and the 2022 bear market) shows why that fails in practice:
 
 ![Why an 80/20 Warchest Fails to Cushion Real Crashes (2020-2023)](/assets/images/timing_vs_dca/10a_warchest_2020_2023_walkthrough.png)
 
-Watch an **80/20 Warchest (`3%` cash)** walk through the complete **2020–2023 double-crash cycle** (`$48k` put in across COVID and the 2022 bear market). The green shaded area in the top panel shows warchest cash waiting on the sidelines; the instant `VFINX` drops `10%` in late February 2020, that warchest empties straight into stocks, leaving `$0` cash shield when the market drops to `-34%` in March. As a result, both Just DCA and 80/20 Warchest suffered the **exact same `-28.4%` maximum drawdown** (`-28.44%` vs. `-28.44%`), while Just DCA finished ahead (`$60,690` vs. `$60,484`).
+In **Step 1** (top panel), the green shaded area is your warchest cash waiting on the sidelines. The instant `VFINX` drops `10%` in late February 2020, your warchest empties straight into stocks, leaving `$0` cash shield when the market drops to `-34%` in March. In **Step 2** (bottom panel), because your cash went into stocks near the start of the slide, both Just DCA and 80/20 Warchest suffered the **exact same `-28.4%` maximum drawdown** (`-28.44%` vs. `-28.44%`), while Just DCA finished ahead (`$60,668` vs. `$60,484`).
 
 ![Across All Rolling Windows Since 1980: Max Portfolio Drawdowns](/assets/images/timing_vs_dca/10b_warchest_rolling_drawdowns.png)
 
-The exact same non-protection held across all rolling windows since 1980 (`-19.2%` vs. `-19.2%` at 5Y, `-32.4%` vs. `-32.1%` at 10Y, `-45.9%` vs. `-45.6%` at 20Y). Even in the worst `10%` of crash windows, 80/20 saved under `1%` (`-44.0%` vs. `-43.8%` at 10Y; `-52.9%` vs. `-52.2%` at 20Y), clearing a 1 percentage point cushion in just `6.3%` of 10Y windows and `5.0%` of 20Y windows. If cash prevents panic selling, holding a separate high-yield emergency fund outside your investment account gives you that exact safety net without dragging long-term returns (`-0.40%` p.a. over 30Y).
+The exact same non-protection held across all rolling windows since 1980 (`-19.2%` vs. `-19.2%` at 5Y, `-32.4%` vs. `-32.1%` at 10Y, `-45.9%` vs. `-45.6%` at 20Y). Even in the worst `10%` of crash windows, 80/20 saved under `1%` (`-44.0%` vs. `-43.8%` at 10Y; `-52.9%` vs. `-52.2%` at 20Y), clearing a 1 percentage point cushion in just `6.3%` of 10Y windows and `5.0%` of 20Y windows. Keeping a separate high-yield emergency fund outside your investment account gives you safety without dragging long-term returns (`-0.39%` p.a. over 30Y).
 
 ![Does ANY Warchest Split or Crash Trigger Beat 100% DCA](/assets/images/timing_vs_dca/14_warchest_grid_heatmap.png)
 
-Testing a **16-combination grid** (`90/10`, `80/20`, `70/30`, `50/50` splits across `-5%`, `-10%`, `-15%`, `-20%` triggers) shows **not a single cell beat 100% Just DCA at the median** (`0%` or `3%` cash). Bigger cash slices or deeper triggers only widened the lag (up to `+10.85%` at `0%` cash and `+6.88%` at `3%` cash for `50/50` waiting on `-20%`). Plus, our backtest assumes you robotically fire cash at terrifying troughs like Aug 1982 (`-31.9%`), Oct 1987 (`-33.5%`), Oct 2002 (`-49.1%`), Mar 2009 (`-56.6%`), and Mar 2020 (`-34.1%`), whereas real humans usually freeze and keep waiting for `-30%` or `-40%` that never comes.
+Testing a **16-combination grid** (`90/10`, `80/20`, `70/30`, `50/50` splits across `-5%`, `-10%`, `-15%`, `-20%` triggers) shows **not a single cell beat 100% Just DCA at the median** (`0%` or `3%` cash). Bigger cash slices or deeper triggers only widened the lag (up to `+10.73%` at `0%` cash and `+6.80%` at `3%` cash for `50/50` waiting on `-20%`). Plus, our backtest assumes you robotically fire cash at terrifying troughs like Aug 1982 (`-31.9%`), Oct 1987 (`-33.5%`), Oct 2002 (`-49.1%`), Mar 2009 (`-56.6%`), and Mar 2020 (`-34.1%`), whereas real humans usually freeze and keep waiting for `-30%` or `-40%` that never comes.
 
 ```python
 # scripts/generate_main_charts.py (16-cell warchest grid)
@@ -359,75 +449,13 @@ for cr in (0.0, 0.03):
             grid_edge[ri, ci] = np.median(dca_10 / vals_g - 1.0) * 100
 ```
 
----
+### Bonus 3: Time Near All-Time Highs & Multi-Year `-10%` Dip Droughts
 
-## 6. Two Biggest Beginner Fears: Peak Starts & Lost Decades
-
-![Fear 1: Starting Investing Right on the Worst Possible Peak Day](/assets/images/timing_vs_dca/12a_peak_start_crash_overlay.png)
-
-What if you start `$1,000/month` DCA on the **exact peak day** before a major crash? Notice how the grey dotted market price stays underwater for **`58` months** after the `October 9, 2007` GFC peak and **`23` months** after the `January 3, 2022` peak, whereas the dark navy Just DCA line climbs back into profit in less than half the time (**`23` months** after Oct 2007 and **`7` months** after Jan 2022). The exact same speedup held after the `Sep 2000` Dot-Com peak (`37` vs. `74` months) and `Feb 2020` COVID peak (`2` vs. `6` months), because new paychecks keep buying cheaper shares on the way down.
-
-![Fear 2: What If We Hit Another Lost Decade (Sep 2000 to Sep 2010)](/assets/images/timing_vs_dca/12b_lost_decade_2000_2010.png)
-
-And what if the market goes nowhere for ten straight years like **September 2000–September 2010**? `VFINX`'s unadjusted price fell **`29.0%`** across two back-to-back crashes, leaving a Day-1 `$120k` lump sum **down `-15.2%` (`$101.7k`)** even with dividends reinvested. Yet steady `$1,000/month` DCA accumulated cheap shares through `2001–2003` and `2008–2009` to finish positive at **`$125,903` (`+4.9%`)**, beating both the 80/20 Warchest (`$124,816` at `3%` cash) and Rule-Based `-10%` Buyer (`$121,278` at `3%` cash).
-
-```python
-# scripts/generate_main_charts.py (Peak-Start Recovery & Lost Decade)
-v = data['v_full']
-v_dt, u_all, adj_all, div_all = v['Date_dt'].values, v['Unadj'].values, v['Close'].values, v['Div'].values
-m_all = set(v.groupby('ym').head(1).index.values)
-peak_cases = [('Dot-Com\nSep 2000', '2000-09-01'), ('GFC Peak\nOct 2007', '2007-10-09'),
-              ('COVID\nFeb 2020', '2020-02-19'), ('Rate-Hike\nJan 2022', '2022-01-03')]
-ls_recs, dca_crash_recs = [], []
-for _, pstr in peak_cases:
-    s_idx = int(np.searchsorted(v_dt, np.datetime64(pstr)))
-    ls_rec = next(((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375)
-                  for d in range(s_idx + 1, len(v)) if adj_all[d] > adj_all[s_idx])
-    start_ym = v['ym'].iloc[s_idx]
-    sh, contrib = 1000.0 / u_all[s_idx], 1000.0
-    dca_pcts, dca_mos = [0.0], [0.0]
-    for d in range(s_idx + 1, len(v)):
-        if div_all[d] > 0 and sh > 0:
-            sh += (sh * div_all[d]) / u_all[d]
-        if d in m_all and v['ym'].iloc[d] > start_ym:
-            sh += 1000.0 / u_all[d]
-            contrib += 1000.0
-        dca_pcts.append((sh * u_all[d] / contrib - 1.0) * 100.0)
-        dca_mos.append((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375)
-    dca_pcts, dca_mos = np.array(dca_pcts), np.array(dca_mos)
-    t_idx = int(np.argmin(dca_pcts[dca_mos <= 36]))
-    ls_recs.append(ls_rec)
-    dca_crash_recs.append(next((dca_mos[k] for k in range(t_idx + 1, len(dca_pcts)) if dca_pcts[k] >= 0), dca_mos[-1]))
-
-# Sep 2000 to Sep 2010 Lost Decade
-i0_ld, i1_ld = int(np.searchsorted(v_dt, np.datetime64('2000-09-01'))), int(np.searchsorted(v_dt, np.datetime64('2010-09-01')))
-cs_ld = set(idx for idx in m_all if i0_ld <= idx < i1_ld)
-sh_d, contrib_ld = 0.0, 0.0
-for d in range(i0_ld, i1_ld + 1):
-    if d > i0_ld and div_all[d] > 0 and sh_d > 0:
-        sh_d += (sh_d * div_all[d]) / u_all[d]
-    if d < i1_ld and d in cs_ld:
-        sh_d += 1000.0 / u_all[d]
-        contrib_ld += 1000.0
-```
-
-## The Takeaway
-
-Unless you own a working DeLorean, trying to outsmart monthly DCA by hoarding dry powder is mostly theatre. Even after accounting for actual unadjusted share prices, `188` historical dividend payouts, and `3%–5%` cash interest rates across `46` years, a literal **Time Traveller** only beats mindless `$1,000/month` DCA by **`1.18%–1.68%` per year** over 30 years. Without a crystal ball, the realistic **Rule-Based `-10%` Buyer** lost **100.0% of the time** over 10–30 years (`0.97%–1.20%` p.a. behind), and every warchest split (`90/10` through `50/50`) lost at `-10%` triggers while saving under `1%` in crashes. Meanwhile, starting right before crashes breaks even roughly twice as fast with DCA, and even cursed peak-only timing nearly doubled a `3%` savings account over 30 years. Automate the monthly buy, reinvest dividends, keep your emergency cash separate, and go touch grass.
-
----
-
-## Bonus Analyses, Sensitivity Checks & Methodology Deep Dive
-
-Everything below expands on the main post above with the additional datasets, sensitivity tests (`-5%` dip triggers), chronological timelines, step-by-step toy examples, and open-source simulation details.
-
-### Bonus 1: Time Near All-Time Highs & Multi-Year `-10%` Dip Droughts
-
-Why does waiting for `-10%` hurt so badly even when idle cash earns `3%` to `5%` p.a.? Looking at where `VFINX` actually spent its `11,823` trading days from `1980-01-02` to `2026-11-27` makes the opportunity cost obvious:
+Why does waiting for `-10%` hurt so badly even when idle cash earns `3%` to `5%` p.a.? Looking at where `VFINX` actually spent its `11,824` trading days from `1980-01-02` to `2026-11-30` makes the opportunity cost obvious:
 
 ![Bonus Insight #1: Why Cash Drag Hurts So Much (1980-2026)](/assets/images/timing_vs_dca/13_bonus_highs_and_droughts.png)
 
-Across all `11,823` trading days since January 1980, `VFINX` spent **`64.7%`** of days within `5%` of a 52-week unadjusted high and **`14.1%`** between `-5%` and `-10%`. Combined, **`78.8%` of all trading days sat above a `-10%` buy trigger**, leaving only **`21.2%`** at `-10%` or deeper (and just **`8.0%`** deeper than `-20%`). Even more painful for crash waiters is how unevenly corrections arrive, with consecutive droughts without a single `-10%` dip stretching nearly seven years:
+Across all `11,824` trading days since January 1980, `VFINX` spent **`64.7%`** of days within `5%` of a 52-week unadjusted high and **`14.1%`** between `-5%` and `-10%`. Combined, **`78.8%` of all trading days sat above a `-10%` buy trigger**, leaving only **`21.2%`** at `-10%` or deeper (and just **`8.0%`** deeper than `-20%`). Even more painful for crash waiters is how unevenly corrections arrive, with consecutive droughts without a single `-10%` dip stretching nearly seven years:
 
 | Drought Rank | Start Date | End Date | Consecutive Years Without a `-10%` Dip |
 | :---: | :--- | :--- | :---: |
@@ -464,13 +492,13 @@ droughts.sort(key=lambda x: x[2], reverse=True)
 top6 = droughts[:6]
 ```
 
-### Bonus 2: Chronological 10-Year Rolling Timeline (`1990–2026` End Dates)
+### Bonus 4: Chronological 10-Year Rolling Timeline (`1990–2026` End Dates)
 
-Single start-date backtests can make timing look far stronger or weaker depending on which crash landed near the finish line. Plotting all `442` rolling 10-year windows chronologically by window end date (`1990–2026`, `0%` cash yield) shows every historical decade side by side:
+Single start-date backtests can make timing look far stronger or weaker depending on which crash landed near the finish line. Plotting all `443` rolling 10-year windows chronologically by window end date (`1990–2026`, `0%` cash yield) shows every historical decade side by side:
 
-![Chronological 10-Year Rolling Performance (Jan 1980-Oct 2026)](/assets/images/timing_vs_dca/08_timing_over_time_10y.png)
+![Chronological 10-Year Rolling Performance (Jan 1980-Nov 2026)](/assets/images/timing_vs_dca/08_timing_over_time_10y.png)
 
-Looking at the bottom panel (`Just DCA Wealth Edge (%)`), only the **True Time Traveller** (purple) stayed below `0%` across all `442` rolling decades. The **Professional Trader (`>=5%` Bottoms, pink)** briefly dipped below `0%` during heavy crash clusters ending around `2003–2011` and `2016–2017`, yet still finished behind Just DCA in `55.4%` of all 10-year windows at `0%` cash yield. Meanwhile, both the realistic **Rule-Based `-10%` Buyer** (blue) and **80/20 Warchest** (teal) never crossed below `0%` once across all `442` rolling decades, peaking around `2001` (`+69%` DCA wealth edge) after the nearly seven-year 1990s bull run starved crash waiters of entry points.
+Looking at the bottom panel (`Just DCA Wealth Edge (%)`), only the **True Time Traveller** (purple) stayed below `0%` across all `443` rolling decades. The **Professional Trader (`>=5%` Bottoms, pink)** briefly dipped below `0%` during heavy crash clusters ending around `2003–2011` and `2016–2017`, yet still finished behind Just DCA in `55.1%` of all 10-year windows at `0%` cash yield. Meanwhile, both the realistic **Rule-Based `-10%` Buyer** (blue) and **80/20 Warchest** (teal) never crossed below `0%` once across all `443` rolling decades, peaking around `2001` (`+69%` DCA wealth edge) after the nearly seven-year 1990s bull run starved crash waiters of entry points.
 
 ```python
 # scripts/generate_main_charts.py (Chronological 10Y comparison)
@@ -482,30 +510,30 @@ edge_by_strat = {
 }
 ```
 
-### Bonus 3: Sensitivity Check (Swapping `-10%` Triggers for `-5%` and Below)
+### Bonus 5: Sensitivity Check (Swapping `-10%` Triggers for `-5%` and Below)
 
 A fair follow-up question is whether `-10%` is simply too picky, since `VFINX` only sits `10%+` below its 52-week high on `21.2%` of trading days. Relaxing the trigger to **`-5%` and below (`dd_u <= -0.05`)** catches `35.3%` of all trading days and cuts the longest waiting drought from `6.75` years down to just `1.60` years. Does swapping in **`Rule-Based -5%`** or **`80/20 Warchest (-5%)`** finally beat Just DCA?
 
 ![Sensitivity Check: Swapping -10% Triggers for -5% and Below](/assets/images/timing_vs_dca/16_minus5_vs_minus10_comparison.png)
 
-Testing `-5%` across all rolling windows from `1980` to `2026` shrinks the annualized return drag by more than `10x`, because both strategies spend much more time invested instead of hoarding idle cash. Yet at **`0%` cash yield**, Just DCA still beat `Rule-Based -5%` in **`71.1%` (`5Y`)**, **`74.7%` (`10Y`)**, **`83.0%` (`15Y`)**, **`96.9%` (`20Y`)**, and **`100.0%` (`30Y`)** of windows (`70.3%`, `73.5%`, `82.5%`, `93.2%`, and `100.0%` against `80/20 (-5%)`). Even at **`3%` p.a. cash yield**, Just DCA still wins **`69.9%`** of 10-year windows and **`97.0%–99.0%`** of 30-year windows:
+Testing `-5%` across all rolling windows from January `1980` to November `2026` shrinks the annualized return drag to `0.00%–0.08%/yr`, because both strategies spend much more time invested instead of hoarding idle cash. Yet at **`0%` cash yield**, Just DCA still beat `Rule-Based -5%` in **`69.8%` (`5Y`)**, **`73.1%` (`10Y`)**, **`82.0%` (`15Y`)**, **`96.3%` (`20Y`)**, and **`100.0%` (`30Y`)** of windows (`66.0%`, `71.3%`, `78.3%`, `92.0%`, and `100.0%` against `80/20 (-5%)`). At **`3%` p.a. cash yield**, `Rule-Based -5%` still loses **`69.1%`** of 10-year windows and **`95.1%`** of 30-year windows to Just DCA, while `80/20 (-5%)` becomes a virtual coin flip (**`67.7%`** DCA wins at 10Y, **`52.2%`** at 30Y):
 
 | Strategy (`3%` Cash Yield, `1980–2026`) | `10Y` DCA Win % | `30Y` DCA Win % | `10Y` Med IRR Gap | `30Y` Med IRR Gap | `10Y` Med Max DD |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Rule-Based `-10%` Buyer** | `100.0%` | `100.0%` | `+0.83%/yr` | `+0.97%/yr` | `-31.29%` |
-| **Rule-Based `-5%` Buyer** | `69.9%` | `99.0%` | `+0.08%/yr` | `+0.03%/yr` | `-32.16%` |
-| **80/20 Warchest (`-10%` Dip)** | `100.0%` | `100.0%` | `+0.23%/yr` | `+0.40%/yr` | `-32.08%` |
-| **80/20 Warchest (`-5%` Dip)** | `69.9%` | `97.0%` | `+0.03%/yr` | `+0.01%/yr` | `-32.32%` |
+| **Rule-Based `-10%` Buyer** | `100.0%` | `100.0%` | `+0.82%/yr` | `+0.96%/yr` | `-31.27%` |
+| **Rule-Based `-5%` Buyer** | `69.1%` | `95.1%` | `+0.08%/yr` | `+0.02%/yr` | `-32.16%` |
+| **80/20 Warchest (`-10%` Dip)** | `100.0%` | `100.0%` | `+0.22%/yr` | `+0.39%/yr` | `-32.08%` |
+| **80/20 Warchest (`-5%` Dip)** | `67.7%` | `52.2%` | `+0.03%/yr` | `0.00%/yr` | `-32.31%` |
 | **Just DCA (Benchmark)** | `Tie` | `Tie` | `0.00%/yr` | `0.00%/yr` | `-32.36%` |
 
-Only in a sustained **`5%` p.a. cash yield** environment do the `-5%` rules roughly break even (`42.9%–60.9%` DCA win rate against `Rule-Based -5%`, `-0.02%` to `0.00%/yr` IRR gap). Worse for warchest fans, dropping the warchest trigger to `-5%` wipes out almost all remaining crash protection (`-32.32%` vs. `-32.36%` `10Y` median max drawdown, a `0.04%` cushion), because routine `5%` pullbacks empty your reserve even earlier before real crashes begin. Across the four completely non-overlapping decades from Oct 1986 to Oct 2026 (`3%` cash yield), Just DCA beat `Rule-Based -5%` in 3 out of 4 decades and tied 2 out of 4 against `80/20 (-5%)` (within `$1,060` across every single decade):
+Only in a sustained **`5%` p.a. cash yield** environment do `-5%` strategies edge ahead (`Rule-Based -5%` loses only `31.0%–47.6%`, `-0.04%` to `0.00%/yr` IRR gap; `80/20 -5%` loses `2.5%–49.7%`, `-0.02%` to `0.00%/yr`), while dropping the warchest trigger to `-5%` removes virtually all remaining crash protection (`-32.31%` vs. `-32.36%` `10Y` median max drawdown) because routine `5%` pullbacks empty your reserve before deeper bear markets unfold. Across the four completely non-overlapping decades from Nov 1986 to Nov 2026 (`3%` cash yield), Just DCA beat `Rule-Based -5%` in 3 out of 4 decades and landed within `$794` of `80/20 (-5%)` across every single decade:
 
 | Independent Decade (`$120k` Put In, `3%` Cash) | Just DCA | Rule-Based `-10%` | Rule-Based `-5%` | 80/20 (`-10%`) | 80/20 (`-5%`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `1986-10` to `1996-10` | **`$261,303`** | `$218,250` | `$258,771` | `$245,216` | `$260,416` |
-| `1996-10` to `2006-10` | `$157,908` | `$150,961` | `$157,770` | `$155,937` | **`$157,941`** |
-| `2006-10` to `2016-10` | `$207,910` | `$204,819` | **`$210,111`** | `$206,736` | `$208,618` |
-| `2016-10` to `2026-10` | **`$272,813`** | `$265,333` | `$267,773` | `$270,980` | `$271,755` |
+| `1986-11` to `1996-11` | **`$264,419`** | `$218,761` | `$261,895` | `$247,537` | `$263,625` |
+| `1996-11` to `2006-11` | `$161,017` | `$153,201` | `$161,135` | `$158,812` | **`$161,180`** |
+| `2006-11` to `2016-11` | `$202,335` | `$199,693` | **`$204,710`** | `$201,366` | `$203,130` |
+| `2016-11` to `2026-11` | **`$265,341`** | `$259,086` | `$261,303` | `$263,893` | `$264,581` |
 
 ```python
 # scripts/generate_minus5_comparison.py
@@ -518,6 +546,22 @@ def run_minus5_window(data, s, yrs, cash_rate):
     cset = set(m_indices[s : s + K])
     daily_cf = (1.0 + cash_rate) ** (1.0 / 252.0)
     contrib = 1000.0
+
+    sh_d, cash_d = 0.0, 0.0
+    vd = []
+    for d in range(i0, i1):
+        cash_d *= daily_cf
+        if divs[d] > 0 and sh_d > 0:
+            cash_d += sh_d * divs[d]
+        if d in cset:
+            sh_d += (contrib + cash_d) / unadj_c[d]
+            cash_d = 0.0
+        vd.append(sh_d * unadj_c[d] + cash_d)
+    cash_d *= daily_cf
+    vd.append(sh_d * unadj_c[i1] + cash_d)
+    ad = np.array(vd)
+    dca_val = float(ad[-1])
+    dca_mdd = float((ad / np.maximum.accumulate(ad) - 1.0).min() * 100.0)
 
     def sim_rule(thresh, dca_frac):
         sh, cash = 0.0, 0.0
@@ -546,6 +590,7 @@ def run_minus5_window(data, s, yrs, cash_rate):
     w10_v, w10_c, w10_mdd = sim_rule(0.10, 0.80)
     w5_v, w5_c, w5_mdd = sim_rule(0.05, 0.80)
     return {
+        'DCA': dca_val, 'DCA_mdd': dca_mdd,
         'Rule10': r10_v, 'Rule10_mdd': r10_mdd,
         'Rule5': r5_v, 'Rule5_mdd': r5_mdd,
         'WC10': w10_v, 'WC10_mdd': w10_mdd,
@@ -553,46 +598,49 @@ def run_minus5_window(data, s, yrs, cash_rate):
     }
 ```
 
-### Bonus 4: Methodology Walkthroughs (Toy Examples & Exact Daily Rules)
+### Bonus 6: Methodology Notes & Daily Simulation Mechanics
 
-To make sure every rule is unambiguous, these three toy diagrams walk through all 6 strategies step by step under `$1,000/month` contributions (`scripts/generate_method_charts.py`).
+Everything in this study is reproducible from two raw CSV datasets (`stock prices.csv` and `VFINX dividend.csv`) and seven modular scripts in `scripts/`. Six core implementation rules guarantee an apples-to-apples daily simulation across all strategies:
 
-![Strategy 1 Toy Example: True Time Traveller Walkthrough](/assets/images/timing_vs_dca/05a1_method_time_traveller.png)
-
-For the **True Time Traveller** (`np.minimum.accumulate` backward suffix minimum), imagine monthly prices move `$100 -> $80 -> $110 -> $125 -> $130 -> $120`. In Month 1 (`$100`), they hold cash because `$80` comes next; in Month 2 (`$80`), they buy `$2k`; in Month 3 (`$110`), every future month is higher, so they deploy `$1k` immediately; in Months 4 and 5 (`$125` and `$130`), they hoard `$2k` for Month 6 (`$120`), deploying all `$3k` there. That lets them capture uptrends while dodging every dip.
-
-![Strategies 2, 3, and 4 Toy Crash Comparison](/assets/images/timing_vs_dca/05a2_method_dip_timers.png)
-
-Across the same 5-month daily crash (`$100` peak -> `$89` mid-Month 2 (`-11%`) -> `$70` mid-Month 3 (`-30%` bottom) -> `$94` in Month 5), crystal-ball foresight lets the **Professional Trader** skip `$89` and deploy all `$3k` at exact `$70` on Month 3 Day 15. Without foresight, both the **Rule-Based `-10%` Buyer** and **80/20 Warchest** empty idle cash immediately at `$89` on Month 2 Day 10, deploy incoming paychecks right away while still `10%+` down in Months 3 and 4, and resume hoarding cash in Month 5 once prices climb back above `-10%`.
-
-![Strategies 5 and 6 Toy Cycle: Peak Buyer vs Just DCA](/assets/images/timing_vs_dca/05a3_method_peak_vs_dca.png)
-
-In the 6-month dividend cycle (`$92 -> $100 Peak #1 -> $85 dip -> +$25 Ex-Div Day -> $110 Peak #2 -> $97`), **Only Buys at the Peak** collects paid dividends as idle cash and fires exclusively on tops before `10%+` declines (`$2,000` at `$100` and `$3,025` at `$110`), whereas **Just DCA** invests `$1,000` on Trading Day 1 of every month and reinvests the `$25` dividend directly into shares on ex-dividend day with zero cash drag. Under the hood, unadjusted `VFINX` share prices prevent dividend reinvestment from corrupting peak/trough drawdowns (`53` episodes `>=5%` and `19` episodes `>=10%` matched across all `188/188` payouts), idle cash compounds daily at `(1 + r) ** (1 / 252)`, and `solve_irr()` solves exact monthly money-weighted IRR by bisection.
+1. **Unadjusted Price Reconstruction:** Public historical price files (adjusted close) bake dividend reinvestment into past prices, which would distort dip percentages and make uninvested cash dividends impossible to track separately. `load_vfinx_data()` backwards-reconstructs daily unadjusted `VFINX` share prices from adjusted `Close` plus every exact ex-dividend payout in `VFINX dividend.csv` (`188/188` payouts matched from `1980-01-02` to `2026-11-30`).
+2. **Paired Same-Window Comparison & Monthly Dividend Cash Sweep:** Every strategy receives `$1,000` on the 1st trading day of each month (`563` complete calendar months, `Jan 1980` to `Nov 2026`) and runs side by side over identical `[i0, i1]` rolling windows. All strategies accumulate ex-dividend payouts in cash earning `(1 + r) ** (1 / 252)` daily; `Just DCA` sweeps `$1,000 + accumulated dividend cash` once on the 1st trading day of each month, while timing strategies sweep all cash when their trigger fires.
+3. **Cash Interest Modeling:** Uninvested cash compounds daily at `(1 + r) ** (1 / 252)` for `r = 0%`, `3%`, and `5%` p.a. sensitivity checks.
+4. **Episode Peak/Trough Detection:** `get_episodes()` identifies exact prior peaks and absolute lowest troughs across every completed `>=5%` (`54` episodes) and `>=10%` (`20` episodes) peak-to-trough decline.
+5. **True Time Traveller (`TT`):** Uses backward suffix minima (`np.minimum.accumulate`) over remaining daily prices in each rolling window, buying immediately when no cheaper future day exists inside that window and hoarding cash otherwise.
+6. **Annualized Return (IRR):** `solve_irr()` solves exact money-weighted monthly IRR (`%`) via bisection across all `K` monthly `$1,000` contributions in each window.
 
 ```python
-# scripts/generate_method_charts.py (toy crash mechanics for Strategies 2, 3, and 4)
-def _build_crash_toy_series():
-    """Create a 5-month daily toy crash path (20 trading days/month = 101 days) hitting -11% mid-M2 and -30% mid-M3."""
-    anchors_x = [0, 10, 20, 29, 34, 40, 48, 54, 60, 70, 80, 90, 100]
-    anchors_p = [100.0, 98.0, 96.0, 89.0, 85.0, 82.0, 75.0, 70.0, 84.0, 89.0, 94.0, 96.5, 98.0]
-    days = np.arange(0, 101)
-    px = np.interp(days, anchors_x, anchors_p)
-    dd = px / 100.0 - 1.0
-    paydays = [0, 20, 40, 60, 80]
-    return days, px, dd, paydays
+# scripts/generate_method_charts.py (Strategy 6 Just DCA Day-1 monthly dividend sweep)
+def make_05a6_just_dca():
+    """Strategy 6: Just DCA showing Day-1 buys ONLY + dividends held in cash until next Month Day 1."""
+    x = np.arange(1, 9)
+    prices = np.array([100.0, 95.0, 89.0, 82.0, 96.0, 108.0, 112.0, 97.0])
+    cash_end = np.array([0.0, 0.0, 18.0, 0.0, 0.0, 0.0, 28.0, 0.0])
+    lbls_x = ['M1 D1\n(+$1k)', 'M2 D1\n(+$1k)', 'M2 D20\nEx-Div +$18', 'M3 D1\n(+$1k)',
+              'M4 D1\n(+$1k)', 'M5 D1\n(+$1k)', 'M5 D20\nEx-Div +$28', 'M6 D1\n(+$1k)']
+    steps = [
+        ('buy', 1000.0, 'BUY $1,000\non M1 Day 1', (0, 23), (-0.18, -3.5)),
+        ('buy', 1000.0, 'BUY $1,000\non M2 Day 1', (0, 23), (-0.18, -3.8)),
+        ('div', 18.0,   'Ex-Div +$18:\nHeld in cash (no mid-mo trade)', (0, 26), (-0.18, -3.5)),
+        ('buy', 1018.0, 'BUY $1,018 on M3 Day 1\n($1k paycheck + $18 div)', (0, -32), (0.19, -2.5)),
+        ('buy', 1000.0, 'BUY $1,000\non M4 Day 1', (0, 23), (-0.18, -3.5)),
+        ('buy', 1000.0, 'BUY $1,000\non M5 Day 1', (0, 23), (0.18, -3.8)),
+        ('div', 28.0,   'Ex-Div +$28:\nHeld in cash until M6 D1', (0, 26), (-0.19, -3.8)),
+        ('buy', 1028.0, 'BUY $1,028 on M6 Day 1\n($1k paycheck + $28 div)', (-14, -32), (0.18, 2.5)),
+    ]
 ```
 
-### Bonus 5: Reproducible Code & Datasets
+### Bonus 7: Reproducible Code & Datasets
 
-Every chart, table figure, and sensitivity test on this page is generated directly from the two CSV datasets and seven modular Python scripts archived below. Place both CSV files inside a folder alongside a `scripts/` directory containing all `.py` files, then run `python scripts/run_all_charts.py` (plus `python scripts/generate_minus5_comparison.py` for the `-5%` vs. `-10%` sensitivity chart) to regenerate all `22` high-resolution PNG charts under `charts/`.
+Every chart, table figure, and sensitivity test on this page is generated directly from the two CSV datasets and seven modular Python scripts archived below. Place both CSV files inside a folder alongside a `scripts/` directory containing all `.py` files, then run `python scripts/run_all_charts.py` (plus `python scripts/generate_minus5_comparison.py` for the `-5%` vs. `-10%` sensitivity chart) to regenerate all `25` high-resolution PNG charts under `charts/`.
 
 | File | Role | Link |
 | :--- | :--- | :--- |
-| `stock prices.csv` | Daily `VFINX` price history (`1980-01-02` to `2026-11-27`) | [Download CSV](/assets/code/timing_vs_dca/stock%20prices.csv) |
+| `stock prices.csv` | Daily `VFINX` price history (`1980-01-02` to `2026-11-30`) | [Download CSV](/assets/code/timing_vs_dca/stock%20prices.csv) |
 | `VFINX dividend.csv` | Quarterly `VFINX` dividend payouts (`188` records) | [Download CSV](/assets/code/timing_vs_dca/VFINX%20dividend.csv) |
 | `scripts/run_all_charts.py` | Master entrypoint generating main, methodology, case-study, story & bonus charts | [View Script](/assets/code/timing_vs_dca/scripts/run_all_charts.py) |
 | `scripts/common_vfinx.py` | Unadjusted NAV reconstruction, episode detector, rolling engine & IRR solver | [View Script](/assets/code/timing_vs_dca/scripts/common_vfinx.py) |
-| `scripts/generate_method_charts.py` | Toy methodology charts `05a1`, `05a2`, and `05a3` | [View Script](/assets/code/timing_vs_dca/scripts/generate_method_charts.py) |
+| `scripts/generate_method_charts.py` | Standalone toy methodology charts `05a1` through `05a6` | [View Script](/assets/code/timing_vs_dca/scripts/generate_method_charts.py) |
 | `scripts/generate_main_charts.py` | Main rolling charts `05b`, `06`, `07`, `08`, `09`, `09b`, `10`, `12`, and `14` | [View Script](/assets/code/timing_vs_dca/scripts/generate_main_charts.py) |
 | `scripts/generate_case_studies.py` | Split case studies `11a`, `11b`, and `11c` | [View Script](/assets/code/timing_vs_dca/scripts/generate_case_studies.py) |
 | `scripts/generate_story_charts.py` | Story charts `10a`, `10b`, `12a`, `12b`, and `15` | [View Script](/assets/code/timing_vs_dca/scripts/generate_story_charts.py) |

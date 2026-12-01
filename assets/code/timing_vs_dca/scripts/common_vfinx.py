@@ -91,7 +91,7 @@ def get_episodes(px, dates, thresh):
     return peaks, troughs, eps
 
 
-def load_vfinx_data(start_date='1980-01-01', end_cm_date='2026-10-31'):
+def load_vfinx_data(start_date='1980-01-01', end_cm_date='2026-11-30'):
     """Load VFINX prices + dividends, reconstruct exact unadjusted NAV, and extract episodes."""
     sp = pd.read_csv(os.path.join(BASE_DIR, 'stock prices.csv'))
     dv = pd.read_csv(os.path.join(BASE_DIR, 'VFINX dividend.csv'))
@@ -173,14 +173,16 @@ def run_window(data, s, yrs, cash_rate):
     daily_cf = (1.0 + cash_rate) ** (1.0 / 252.0)
     contrib = 1000.0
 
-    # Just DCA: immediate dividend reinvestment on ex-div date
-    sh_d = 0.0
+    # Just DCA: accumulate dividends in cash and deploy all available cash on 1st trading day of month
+    sh_d, cash_d = 0.0, 0.0
     for d in range(i0, i1):
+        cash_d *= daily_cf
         if divs[d] > 0 and sh_d > 0:
-            sh_d += (sh_d * divs[d]) / unadj_c[d]
+            cash_d += sh_d * divs[d]
         if d in cset:
-            sh_d += contrib / unadj_c[d]
-    dca_val = sh_d * unadj_c[i1]
+            sh_d += (contrib + cash_d) / unadj_c[d]
+            cash_d = 0.0
+    dca_val = sh_d * unadj_c[i1] + cash_d * daily_cf
 
     # True Time Traveller: future minimum remaining close inside [i0, i1]
     win_u = unadj_c[i0 : i1 + 1]

@@ -18,7 +18,7 @@ def make_05b_meet_strategies(data):
     unadj_c, divs, dd_u, dates = data['unadj_c'], data['divs'], data['dd_u'], data['dates']
     tr5, pk10 = data['tr5'], data['pk10']
 
-    pos = [idx for idx, mi in enumerate(m_indices) if pd.Timestamp(dates[mi]).year == 2016 and pd.Timestamp(dates[mi]).month == 10][0]
+    pos = [idx for idx, mi in enumerate(m_indices) if pd.Timestamp(dates[mi]).year == 2016 and pd.Timestamp(dates[mi]).month == 11][0]
     i0, i1 = m_indices[pos], m_indices[pos + 120]
     cset = set(m_indices[pos : pos + 120])
     win_dates, win_px = dates[i0 : i1 + 1], unadj_c[i0 : i1 + 1]
@@ -29,13 +29,10 @@ def make_05b_meet_strategies(data):
         suf_min = np.minimum.accumulate(unadj_c[i0 : i1 + 1][::-1])[::-1]
         for off, d in enumerate(range(i0, i1)):
             if divs[d] > 0 and sh > 0:
-                if kind == 'DCA':
-                    sh += (sh * divs[d]) / unadj_c[d]
-                else:
-                    cash += sh * divs[d]
+                cash += sh * divs[d]
             if d in cset:
                 if kind == 'DCA':
-                    buys.append((dates[d], 1000.0, unadj_c[d], 'dca')); sh += 1000.0 / unadj_c[d]
+                    buys.append((dates[d], 1000.0 + cash, unadj_c[d], 'dca')); sh += (1000.0 + cash) / unadj_c[d]; cash = 0.0
                 elif kind == 'WC80':
                     buys.append((dates[d], 800.0, unadj_c[d], 'dca')); sh += 800.0 / unadj_c[d]; cash += 200.0
                 else:
@@ -62,7 +59,7 @@ def make_05b_meet_strategies(data):
         ('Rule10', SKY,    '3. Rule-Based -10% Buyer (No Foresight)', 'Holds cash & divs; buys on 1st day VFINX hits -10% from 52w high'),
         ('WC80',   TEAL,   '4. 80% DCA + 20% Warchest (-10% Dip)', 'Buys $800/mo + deploys $200/mo & div cash whenever >=10% down'),
         ('Peak',   RED,    '5. Only Buys at the Peak',           'Holds cash & divs until exact top right before >=10% drops'),
-        ('DCA',    NAVY,   '6. Just DCA (Benchmark)',            'Buys $1,000 every 1st trading day + reinvests dividends instantly'),
+        ('DCA',    NAVY,   '6. Just DCA (Benchmark)',            'Holds div cash until Day 1, then invests $1,000 + divs monthly'),
     ]
     for idx_p, (ax, (key, col, title, sub)) in enumerate(zip(axes.flatten(), cfg)):
         buys, ch, ev, ac = traces[key]
@@ -103,8 +100,8 @@ def make_05b_meet_strategies(data):
                 transform=ax.transAxes, fontsize=8.2, fontweight='bold', color=col,
                 bbox=dict(boxstyle='round,pad=0.25', facecolor='white', edgecolor=col, alpha=0.92))
 
-    fig.suptitle('Meet the 6 Strategies: How Each One Actually Buys VFINX (Oct 2016 to Oct 2026, $1,000/mo)', fontsize=13.8, fontweight='bold', y=0.985)
-    fig.text(0.01, 0.006, 'Source: VFINX unadjusted NAV + dividends (Jan 1980 to Oct 2026 data; 0% cash yield shown). Just DCA reinvests dividends immediately; timers hold dividends as cash until trigger.', fontsize=8.3, color=SLATE)
+    fig.suptitle('Meet the 6 Strategies: How Each One Actually Buys VFINX (Nov 2016 to Nov 2026, $1,000/mo)', fontsize=13.8, fontweight='bold', y=0.985)
+    fig.text(0.01, 0.006, 'Source: VFINX unadjusted NAV + dividends (Jan 1980 to Nov 2026 data; 0% cash yield shown). Dividends accumulate in cash and deploy on each strategy\'s next buy date.', fontsize=8.3, color=SLATE)
     plt.tight_layout(rect=[0, 0.02, 1, 0.96])
     plt.savefig(os.path.join(OUT_DIR, '05b_meet_the_5_investors.png'), dpi=200)
     plt.close()
@@ -129,7 +126,7 @@ def make_06_winrates(results, horizons=(5, 10, 15, 20, 30)):
         ax.set_title(title_sfx, fontsize=11.8, fontweight='bold', pad=10)
         ax.set_yticks(np.arange(len(COMP_META))); ax.set_yticklabels([m[1] for m in COMP_META], fontsize=9.8, fontweight='bold')
         ax.grid(False)
-    fig.suptitle('How Often "Just DCA" Outperforms Each Timing Strategy (VFINX Jan 1980 to Oct 2026)', fontsize=13.8, fontweight='bold', y=0.98)
+    fig.suptitle('How Often "Just DCA" Outperforms Each Timing Strategy (VFINX Jan 1980 to Nov 2026)', fontsize=13.8, fontweight='bold', y=0.98)
     fig.text(0.01, 0.01, 'Green = Just DCA wins more often. Rule-Based -10%, 80/20 Warchest, and Peak Buyer lose 100% of the time across all 10Y to 30Y windows.', fontsize=8.3, color=SLATE)
     plt.tight_layout(rect=[0, 0.04, 1, 0.94])
     plt.savefig(os.path.join(OUT_DIR, '06_dca_vs_timing_winrates.png'), dpi=200)
@@ -167,23 +164,34 @@ def make_07_wealth_dist_15y(results):
 
     comp = [k for k in order if k != 'DCA']
     y_r = np.arange(len(comp))[::-1]
+    off_0, off_3 = 0.165, -0.165
     for yp, k in zip(y_r, comp):
-        p0, p10, p25, p50, p75, p90, p100 = np.percentile((rdf15_0['DCA'] / rdf15_0[k] - 1) * 100, [0, 10, 25, 50, 75, 90, 100])
         c = COL_MAP[k]
-        axR.plot([p0, p100], [yp, yp], color='#CBD5E1', lw=2.2, zorder=1)
-        axR.plot([p10, p90], [yp, yp], color=c, lw=6.5, alpha=0.35, zorder=2)
-        axR.plot([p25, p75], [yp, yp], color=c, lw=11.5, alpha=0.85, zorder=3)
-        axR.scatter([p50], [yp], color='white', edgecolor=c, s=64, lw=2.2, zorder=4)
-        x_lbl = max(p100 + 2.2, 2.5)
-        axR.text(x_lbl, yp, f'Med {p50:+.1f}%', va='center', fontsize=8.8, fontweight='bold', color=c)
-    axR.axvline(0, color='#111827', lw=1.4)
+        p_0 = np.percentile((rdf15_0['DCA'] / rdf15_0[k] - 1) * 100, [0, 10, 25, 50, 75, 90, 100])
+        p_3 = np.percentile((rdf15_3['DCA'] / rdf15_3[k] - 1) * 100, [0, 10, 25, 50, 75, 90, 100])
+        for p_arr, dy, is_3 in [(p_0, off_0, False), (p_3, off_3, True)]:
+            p0, p10, p25, p50, p75, p90, p100 = p_arr
+            axR.plot([p0, p100], [yp + dy, yp + dy], color='#CBD5E1', lw=1.8, ls='--' if is_3 else '-', zorder=1)
+            axR.plot([p10, p90], [yp + dy, yp + dy], color=c, lw=5.2, alpha=0.20 if is_3 else 0.35, zorder=2)
+            axR.plot([p25, p75], [yp + dy, yp + dy], color=c, lw=9.0, alpha=0.48 if is_3 else 0.88, zorder=3)
+            axR.scatter([p50], [yp + dy], color='white', edgecolor=c, s=46, lw=1.8, zorder=4)
+        x_lbl = max(p_0[-1], p_3[-1], 0.0) + 2.4
+        axR.text(x_lbl, yp + off_0, f'0%: Med {p_0[3]:+.1f}%', va='center', fontsize=8.1, fontweight='bold', color=c)
+        axR.text(x_lbl, yp + off_3, f'3%: Med {p_3[3]:+.1f}%', va='center', fontsize=7.9, color=SLATE, fontweight='bold')
+    axR.axvline(0, color='#111827', lw=1.4, zorder=0)
     axR.set_yticks(y_r); axR.set_yticklabels([labels[k] for k in comp], fontsize=9.5, fontweight='bold')
-    axR.set_xlim(-42, 112); axR.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
+    axR.set_xlim(-45, 114); axR.set_ylim(-0.55, len(comp) - 0.45)
+    axR.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
     axR.set_xlabel('Just DCA Wealth Edge vs. Competitor (%)', fontsize=10, fontweight='bold')
-    axR.set_title('Full Range of DCA Edge (0% Cash Yield)\nDot=Median | Thick=25th-75th | Med=10th-90th | Thin=Min-Max', fontsize=10.8, fontweight='bold', pad=8)
+    axR.set_title('Full Range of DCA Edge (0% & 3% Cash Yield)\nDot=Median | Thick=25th-75th | Med=10th-90th | Thin=Min-Max', fontsize=10.5, fontweight='bold', pad=8)
+    leg_r = [
+        plt.Line2D([0], [0], color='#475569', lw=7.5, alpha=0.88, label='0% cash yield (top bar)'),
+        plt.Line2D([0], [0], color='#475569', lw=7.5, alpha=0.45, label='3% cash yield (bottom bar)'),
+    ]
+    axR.legend(handles=leg_r, loc='upper right', fontsize=8.0, frameon=True)
     axR.grid(axis='x', alpha=0.7)
-    fig.suptitle(f'15-Year Rolling Outcomes Across All {len(rdf15_0)} Windows (Jan 1980 to Oct 2026)', fontsize=13.8, fontweight='bold', y=0.98)
-    fig.text(0.01, 0.01, 'Source: VFINX ($1,000/mo). Dividends reinvested immediately for Just DCA; paid to cash for timing & warchest strategies.', fontsize=8.3, color=SLATE)
+    fig.suptitle(f'15-Year Rolling Outcomes Across All {len(rdf15_0)} Windows (Jan 1980 to Nov 2026)', fontsize=13.8, fontweight='bold', y=0.98)
+    fig.text(0.01, 0.01, 'Source: VFINX ($1,000/mo). All strategies accumulate dividends in cash and deploy all cash when they invest.', fontsize=8.3, color=SLATE)
     plt.tight_layout(rect=[0, 0.03, 1, 0.94])
     plt.savefig(os.path.join(OUT_DIR, '07_dca_vs_timing_wealth_gap.png'), dpi=200)
     plt.close()
@@ -210,7 +218,7 @@ def make_08_chronological(results):
     axB.set_ylabel('Just DCA Wealth Edge (%)', fontsize=10, fontweight='bold'); axB.set_xlabel('10-Year Window End Date', fontsize=10, fontweight='bold')
     axB.set_title('When Did Market Timing Win vs. Lose?', fontsize=11.5, fontweight='bold', loc='left')
     axB.legend(loc='upper right', fontsize=8.1, ncol=2, frameon=True); axB.grid(True, alpha=0.7)
-    fig.suptitle('Chronological 10-Year Rolling Performance (Jan 1980 to Oct 2026)', fontsize=13.8, fontweight='bold', y=0.985)
+    fig.suptitle('Chronological 10-Year Rolling Performance (Jan 1980 to Nov 2026)', fontsize=13.8, fontweight='bold', y=0.985)
     plt.tight_layout(rect=[0, 0.02, 1, 0.96])
     plt.savefig(os.path.join(OUT_DIR, '08_timing_over_time_10y.png'), dpi=200)
     plt.close()
@@ -222,11 +230,11 @@ def make_09_and_09b(results, irr_data, horizons=(5, 10, 15, 20, 30)):
         ('wealth', '09_avg_outperformance_by_horizon.png',
          'Typically (Median), How Much Total Wealth Does "Just DCA" Beat Each Person By?',
          'Median Total Wealth Edge: (Just DCA / Competitor) - 1', '{:.1f}%', (-44, 82), 'upper left',
-         'Source: VFINX (Jan 1980 to Oct 2026). Positive bars = Just DCA finished ahead in median rolling window; negative = competitor finished ahead.'),
+         'Source: VFINX (Jan 1980 to Nov 2026). Positive bars = Just DCA finished ahead in median rolling window; negative = competitor finished ahead.'),
         ('irr', '09b_avg_annualized_outperformance.png',
          'In Annualized Return Terms (Median IRR Gap), How Big Is DCA vs. Timing?',
          'Median Annualized IRR Edge (Just DCA minus Competitor, %/yr)', '{:.2f}%', (-5.6, 11.4), 'upper right',
-         'Source: VFINX (Jan 1980 to Oct 2026). Annualized money-weighted IRR across every rolling window.'),
+         'Source: VFINX (Jan 1980 to Nov 2026). Annualized money-weighted IRR across every rolling window.'),
     ]:
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 6.2), sharey=True)
         x = np.arange(len(horizons)); w = 0.155
@@ -261,18 +269,18 @@ def make_10_warchest_drawdowns(data, results):
     s0, s1 = m_indices[i0_20], m_indices[i0_20 + 48]
     cs_20 = set(m_indices[i0_20 : i0_20 + 48])
     cf3 = 1.03 ** (1 / 252)
-    sd = 0.0; sw = 0.0; cw = 0.0; vals_d, vals_w, fire_dates = [], [], []
+    sd = 0.0; cd = 0.0; sw = 0.0; cw = 0.0; vals_d, vals_w, fire_dates = [], [], []
     for d in range(s0, s1 + 1):
         if d > s0:
-            cw *= cf3
+            cd *= cf3; cw *= cf3
             if divs[d] > 0:
-                if sd > 0: sd += (sd * divs[d]) / unadj_c[d]
+                if sd > 0: cd += sd * divs[d]
                 if sw > 0: cw += sw * divs[d]
         if d < s1 and d in cs_20:
-            sd += 1000.0 / unadj_c[d]; sw += 800.0 / unadj_c[d]; cw += 200.0
+            sd += (1000.0 + cd) / unadj_c[d]; cd = 0.0; sw += 800.0 / unadj_c[d]; cw += 200.0
         if d < s1 and dd_u[d] <= -0.10 and cw > 0:
             fire_dates.append(d); sw += cw / unadj_c[d]; cw = 0.0
-        vals_d.append(sd * unadj_c[d]); vals_w.append(sw * unadj_c[d] + cw)
+        vals_d.append(sd * unadj_c[d] + cd); vals_w.append(sw * unadj_c[d] + cw)
     vals_d, vals_w = np.array(vals_d), np.array(vals_w)
     dd_d = (vals_d / np.maximum.accumulate(vals_d) - 1.0) * 100.0
     dd_w = (vals_w / np.maximum.accumulate(vals_w) - 1.0) * 100.0
@@ -283,18 +291,18 @@ def make_10_warchest_drawdowns(data, results):
         K = yrs * 12; mdd_dl, mdd_wl = [], []
         for s in range(len(m_indices) - K):
             i0, i1 = m_indices[s], m_indices[s + K]; cs = set(m_indices[s : s + K])
-            sh_d = 0.0; sh_w, c_w = 0.0, 0.0; vd, vw = [], []
+            sh_d = 0.0; cd = 0.0; sh_w, c_w = 0.0, 0.0; vd, vw = [], []
             for d in range(i0, i1 + 1):
                 if d > i0:
-                    c_w *= cf3
+                    cd *= cf3; c_w *= cf3
                     if divs[d] > 0:
-                        if sh_d > 0: sh_d += (sh_d * divs[d]) / unadj_c[d]
+                        if sh_d > 0: cd += sh_d * divs[d]
                         if sh_w > 0: c_w += sh_w * divs[d]
                 if d < i1 and d in cs:
-                    sh_d += 1000.0 / unadj_c[d]; sh_w += 800.0 / unadj_c[d]; c_w += 200.0
+                    sh_d += (1000.0 + cd) / unadj_c[d]; cd = 0.0; sh_w += 800.0 / unadj_c[d]; c_w += 200.0
                 if d < i1 and dd_u[d] <= -0.10 and c_w > 0:
                     sh_w += c_w / unadj_c[d]; c_w = 0.0
-                vd.append(sh_d * unadj_c[d]); vw.append(sh_w * unadj_c[d] + c_w)
+                vd.append(sh_d * unadj_c[d] + cd); vw.append(sh_w * unadj_c[d] + c_w)
             ad, aw = np.array(vd), np.array(vw)
             mdd_dl.append((ad / np.maximum.accumulate(ad) - 1.0).min() * 100.0)
             mdd_wl.append((aw / np.maximum.accumulate(aw) - 1.0).min() * 100.0)
@@ -322,7 +330,7 @@ def make_10_warchest_drawdowns(data, results):
             axR.text(i_y + off, val - 1.0, f'{val:.1f}%', ha='center', va='top', fontsize=7.3, fontweight='bold', color=c)
     axR.set_xticks(xh); axR.set_xticklabels([f'5-Year\n(n={len(results[0.03][5])})', f'10-Year\n(n={len(results[0.03][10])})', f'20-Year\n(n={len(results[0.03][20])})'], fontsize=9.8, fontweight='bold')
     axR.set_ylim(-64, 0); axR.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0)); axR.set_ylabel('Max Portfolio Drawdown (%)', fontsize=10, fontweight='bold')
-    axR.set_title('All Rolling Windows (Jan 1980 to Oct 2026, 3% Cash)\nEven in Worst-Decile Crashes, 80/20 Saves <1% While Always Trailing Wealth', fontsize=10.4, fontweight='bold')
+    axR.set_title('All Rolling Windows (Jan 1980 to Nov 2026, 3% Cash)\nEven in Worst-Decile Crashes, 80/20 Saves <1% While Always Trailing Wealth', fontsize=10.4, fontweight='bold')
     axR.legend(loc='lower left', fontsize=7.9, frameon=True); axR.grid(axis='y', alpha=0.7)
     fig.suptitle('Does an 80/20 Warchest Actually Protect You During Crashes?', fontsize=13.8, fontweight='bold', y=0.985)
     plt.tight_layout(rect=[0, 0.02, 1, 0.94])
@@ -340,12 +348,12 @@ def make_12_fears(data):
     for _, pstr in peak_cases:
         s_idx = int(np.searchsorted(v_dt, np.datetime64(pstr)))
         ls_rec = next(((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375) for d in range(s_idx + 1, len(v)) if adj_all[d] > adj_all[s_idx])
-        start_ym = v['ym'].iloc[s_idx]; sh = 1000.0 / u_all[s_idx]; contrib = 1000.0
+        start_ym = v['ym'].iloc[s_idx]; sh = 1000.0 / u_all[s_idx]; cd = 0.0; contrib = 1000.0
         dca_pcts, dca_mos = [0.0], [0.0]
         for d in range(s_idx + 1, len(v)):
-            if div_all[d] > 0 and sh > 0: sh += (sh * div_all[d]) / u_all[d]
-            if d in m_all and v['ym'].iloc[d] > start_ym: sh += 1000.0 / u_all[d]; contrib += 1000.0
-            dca_pcts.append((sh * u_all[d] / contrib - 1.0) * 100.0)
+            if div_all[d] > 0 and sh > 0: cd += sh * div_all[d]
+            if d in m_all and v['ym'].iloc[d] > start_ym: sh += (1000.0 + cd) / u_all[d]; cd = 0.0; contrib += 1000.0
+            dca_pcts.append(((sh * u_all[d] + cd) / contrib - 1.0) * 100.0)
             dca_mos.append((v['Date_dt'].iloc[d] - v['Date_dt'].iloc[s_idx]).days / 30.4375)
         dca_pcts, dca_mos = np.array(dca_pcts), np.array(dca_mos)
         t_idx = int(np.argmin(dca_pcts[dca_mos <= 36]))
@@ -366,11 +374,11 @@ def make_12_fears(data):
 
     i0_ld, i1_ld = int(np.searchsorted(v_dt, np.datetime64('2000-09-01'))), int(np.searchsorted(v_dt, np.datetime64('2010-09-01')))
     cs_ld = set(idx for idx in m_all if i0_ld <= idx < i1_ld)
-    sh_d = 0.0; contrib_ld = 0.0; ld_dates, ld_dca, ld_contrib, ld_ls_tr = [], [], [], []
+    sh_d = 0.0; cd = 0.0; contrib_ld = 0.0; ld_dates, ld_dca, ld_contrib, ld_ls_tr = [], [], [], []
     for d in range(i0_ld, i1_ld + 1):
-        if d > i0_ld and div_all[d] > 0 and sh_d > 0: sh_d += (sh_d * div_all[d]) / u_all[d]
-        if d < i1_ld and d in cs_ld: sh_d += 1000.0 / u_all[d]; contrib_ld += 1000.0
-        ld_dates.append(v['Date_dt'].iloc[d]); ld_dca.append(sh_d * u_all[d] / 1000.0)
+        if d > i0_ld and div_all[d] > 0 and sh_d > 0: cd += sh_d * div_all[d]
+        if d < i1_ld and d in cs_ld: sh_d += (1000.0 + cd) / u_all[d]; cd = 0.0; contrib_ld += 1000.0
+        ld_dates.append(v['Date_dt'].iloc[d]); ld_dca.append((sh_d * u_all[d] + cd) / 1000.0)
         ld_contrib.append(contrib_ld / 1000.0); ld_ls_tr.append(120.0 * (adj_all[d] / adj_all[i0_ld]))
 
     axR.plot(ld_dates, ld_dca, color=NAVY, lw=2.3, label=f'Monthly Just DCA (End: ${ld_dca[-1]:.1f}k, +{(ld_dca[-1]/120-1)*100:.1f}%)')
@@ -392,9 +400,9 @@ def make_14_warchest_grid(data, results):
     K = 120
     fracs = [0.90, 0.80, 0.70, 0.50]
     trigs = [-0.05, -0.10, -0.15, -0.20]
-    dca_10 = results[0.0][10]['DCA'].values
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.4), sharey=True)
-    for ax, cr, t_sfx in [(ax1, 0.0, f'0% Cash Yield (10Y Rolling, n={len(dca_10)})'), (ax2, 0.03, f'3% p.a. Cash Yield (10Y Rolling, n={len(dca_10)})')]:
+    for ax, cr, t_sfx in [(ax1, 0.0, f'0% Cash Yield (10Y Rolling, n={len(results[0.0][10])})'), (ax2, 0.03, f'3% p.a. Cash Yield (10Y Rolling, n={len(results[0.03][10])})')]:
+        dca_10 = results[cr][10]['DCA'].values
         cf = (1 + cr) ** (1 / 252)
         grid_edge = np.zeros((len(fracs), len(trigs)))
         grid_win = np.zeros((len(fracs), len(trigs)))

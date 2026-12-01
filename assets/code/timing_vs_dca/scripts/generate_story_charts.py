@@ -65,7 +65,7 @@ def make_15_peak_vs_cash(data, results):
     axR.grid(axis='y', alpha=0.7)
 
     fig.suptitle('Proof That Investing Generally Wins: Even "Only Buys at the Peak" Beat Staying in Cash', fontsize=13.5, fontweight='bold', y=0.985)
-    fig.text(0.01, 0.01, 'Source: VFINX (Jan 1980 to Oct 2026). Peak Buyer holds cash at 3% p.a. and buys exclusively on exact peak days before >=10% crashes.', fontsize=8.3, color=SLATE)
+    fig.text(0.01, 0.01, 'Source: VFINX (Jan 1980 to Nov 2026). Peak Buyer holds cash at 3% p.a. and buys exclusively on exact peak days before >=10% crashes.', fontsize=8.3, color=SLATE)
     plt.tight_layout(rect=[0, 0.03, 1, 0.94])
     plt.savefig(os.path.join(OUT_DIR, '15_peak_buyer_vs_cash_forever.png'), dpi=200)
     plt.close()
@@ -79,21 +79,21 @@ def make_10a_and_10b_warchest(data, results):
     cs_20 = set(m_indices[i0_20 : i0_20 + 48])
     cf3 = 1.03 ** (1 / 252)
 
-    sd = 0.0; sw = 0.0; cw = 0.0
+    sd = 0.0; cd = 0.0; sw = 0.0; cw = 0.0
     vals_d, vals_w, cash_w, fires = [], [], [], []
     for d in range(s0, s1 + 1):
         if d > s0:
-            cw *= cf3
+            cd *= cf3; cw *= cf3
             if divs[d] > 0:
-                if sd > 0: sd += (sd * divs[d]) / unadj_c[d]
+                if sd > 0: cd += sd * divs[d]
                 if sw > 0: cw += sw * divs[d]
         if d < s1 and d in cs_20:
-            sd += 1000.0 / unadj_c[d]
+            sd += (1000.0 + cd) / unadj_c[d]; cd = 0.0
             sw += 800.0 / unadj_c[d]; cw += 200.0
         if d < s1 and dd_u[d] <= -0.10 and cw > 0:
             fires.append(d)
             sw += cw / unadj_c[d]; cw = 0.0
-        vals_d.append(sd * unadj_c[d])
+        vals_d.append(sd * unadj_c[d] + cd)
         vals_w.append(sw * unadj_c[d] + cw)
         cash_w.append(cw)
 
@@ -136,18 +136,18 @@ def make_10a_and_10b_warchest(data, results):
         K = yrs * 12; mdd_dl, mdd_wl = [], []
         for s in range(len(m_indices) - K):
             i0, i1 = m_indices[s], m_indices[s + K]; cs = set(m_indices[s : s + K])
-            sh_d = 0.0; sh_w, c_w = 0.0, 0.0; vd, vw = [], []
+            sh_d = 0.0; cd = 0.0; sh_w, c_w = 0.0, 0.0; vd, vw = [], []
             for d in range(i0, i1 + 1):
                 if d > i0:
-                    c_w *= cf3
+                    cd *= cf3; c_w *= cf3
                     if divs[d] > 0:
-                        if sh_d > 0: sh_d += (sh_d * divs[d]) / unadj_c[d]
+                        if sh_d > 0: cd += sh_d * divs[d]
                         if sh_w > 0: c_w += sh_w * divs[d]
                 if d < i1 and d in cs:
-                    sh_d += 1000.0 / unadj_c[d]; sh_w += 800.0 / unadj_c[d]; c_w += 200.0
+                    sh_d += (1000.0 + cd) / unadj_c[d]; cd = 0.0; sh_w += 800.0 / unadj_c[d]; c_w += 200.0
                 if d < i1 and dd_u[d] <= -0.10 and c_w > 0:
                     sh_w += c_w / unadj_c[d]; c_w = 0.0
-                vd.append(sh_d * unadj_c[d]); vw.append(sh_w * unadj_c[d] + c_w)
+                vd.append(sh_d * unadj_c[d] + cd); vw.append(sh_w * unadj_c[d] + c_w)
             ad, aw = np.array(vd), np.array(vw)
             mdd_dl.append((ad / np.maximum.accumulate(ad) - 1.0).min() * 100.0)
             mdd_wl.append((aw / np.maximum.accumulate(aw) - 1.0).min() * 100.0)
@@ -183,15 +183,15 @@ def make_12a_peak_start_overlay(data):
         s_idx = int(np.searchsorted(v_dt, np.datetime64(pstr)))
         e_idx = int(np.searchsorted(v_dt, np.datetime64(end_str)))
         start_ym = v['ym'].iloc[s_idx]
-        sh = 1000.0 / u_all[s_idx]; contrib = 1000.0
+        sh = 1000.0 / u_all[s_idx]; cd = 0.0; contrib = 1000.0
         dt_l, px_dd, dca_gain, ls_gain = [], [], [], []
         for d in range(s_idx, e_idx + 1):
             if d > s_idx:
-                if div_all[d] > 0 and sh > 0: sh += (sh * div_all[d]) / u_all[d]
-                if d in m_all and v['ym'].iloc[d] > start_ym: sh += 1000.0 / u_all[d]; contrib += 1000.0
+                if div_all[d] > 0 and sh > 0: cd += sh * div_all[d]
+                if d in m_all and v['ym'].iloc[d] > start_ym: sh += (1000.0 + cd) / u_all[d]; cd = 0.0; contrib += 1000.0
             dt_l.append(v['Date_dt'].iloc[d])
             px_dd.append((u_all[d] / u_all[s_idx] - 1.0) * 100.0)
-            dca_gain.append((sh * u_all[d] / contrib - 1.0) * 100.0)
+            dca_gain.append(((sh * u_all[d] + cd) / contrib - 1.0) * 100.0)
             ls_gain.append((adj_all[d] / adj_all[s_idx] - 1.0) * 100.0)
         return np.array(dt_l), np.array(px_dd), np.array(dca_gain), np.array(ls_gain)
 
@@ -238,12 +238,12 @@ def make_12b_lost_decade_overlay(data):
     i0 = int(np.searchsorted(v_dt, np.datetime64('2000-09-01')))
     i1 = int(np.searchsorted(v_dt, np.datetime64('2010-09-01')))
     cs = set(idx for idx in m_all if i0 <= idx < i1)
-    sh_d = 0.0; contrib = 0.0; dt_l, px_l, dca_l, contrib_l, ls_l = [], [], [], [], []
+    sh_d = 0.0; cd = 0.0; contrib = 0.0; dt_l, px_l, dca_l, contrib_l, ls_l = [], [], [], [], []
     for d in range(i0, i1 + 1):
-        if d > i0 and div_all[d] > 0 and sh_d > 0: sh_d += (sh_d * div_all[d]) / u_all[d]
-        if d < i1 and d in cs: sh_d += 1000.0 / u_all[d]; contrib += 1000.0
+        if d > i0 and div_all[d] > 0 and sh_d > 0: cd += sh_d * div_all[d]
+        if d < i1 and d in cs: sh_d += (1000.0 + cd) / u_all[d]; cd = 0.0; contrib += 1000.0
         dt_l.append(v['Date_dt'].iloc[d]); px_l.append(u_all[d])
-        dca_l.append(sh_d * u_all[d] / 1000.0); contrib_l.append(contrib / 1000.0)
+        dca_l.append((sh_d * u_all[d] + cd) / 1000.0); contrib_l.append(contrib / 1000.0)
         ls_l.append(120.0 * (adj_all[d] / adj_all[i0]))
 
     fig, (axT, axB) = plt.subplots(2, 1, figsize=(13.6, 7.6), sharex=True, gridspec_kw={'height_ratios': [0.9, 1.15]})
